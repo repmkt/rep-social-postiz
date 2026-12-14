@@ -7,6 +7,7 @@ Uso: python3 rep/aplicar-marca.py  (a partir da raiz do repositório)
 """
 from __future__ import annotations
 
+import colorsys
 import json
 import re
 import shutil
@@ -60,8 +61,12 @@ def trocar(caminho: Path, pares: list[tuple[str, str]], obrigatorio: bool = True
     texto = caminho.read_text(encoding="utf-8")
     novo = texto
     for velho, troca in pares:
-        if velho not in novo and troca not in novo and obrigatorio:
-            sys.exit(f"ERRO: trecho não encontrado em {caminho.relative_to(RAIZ)}: {velho[:80]!r}")
+        if troca in novo:
+            continue  # já aplicado (o script roda de novo a cada atualização)
+        if velho not in novo:
+            if obrigatorio:
+                sys.exit(f"ERRO: trecho não encontrado em {caminho.relative_to(RAIZ)}: {velho[:80]!r}")
+            continue
         novo = novo.replace(velho, troca)
     escrever(caminho, novo, texto)
 
@@ -74,8 +79,9 @@ def arquivos_codigo(*bases: Path):
 
 # 1) Assets: logos, ícones e fonte
 def assets() -> None:
-    destino = PUBLIC / "rep"
-    destino.mkdir(exist_ok=True)
+    # na raiz do public: o middleware (src/proxy.ts) só libera sem login os
+    # arquivos da raiz; em subpasta o logo da tela de login sairia quebrado
+    destino = PUBLIC
     for nome in ("rep-social-logo.png", "rep-social-logo-branca.png", "rep-social-simbolo.png", "rep-social-icon-512.png"):
         shutil.copyfile(MARCA / nome, destino / nome)
     shutil.copyfile(MARCA / "favicon.ico", PUBLIC / "favicon.ico")
@@ -94,7 +100,7 @@ LOGO_SIMBOLO = """'use client';
 export const Logo = () => {
   return (
     <img
-      src="/rep/rep-social-simbolo.png"
+      src="/rep-social-simbolo.png"
       alt="REP Social"
       width={44}
       height={35}
@@ -116,7 +122,7 @@ export const LogoTextComponent = ({
   if (tema !== 'auto') {
     return (
       <img
-        src={tema === 'escuro' ? '/rep/rep-social-logo-branca.png' : '/rep/rep-social-logo.png'}
+        src={tema === 'escuro' ? '/rep-social-logo-branca.png' : '/rep-social-logo.png'}
         alt="REP Social"
         className="h-[36px] w-auto self-start"
       />
@@ -124,8 +130,8 @@ export const LogoTextComponent = ({
   }
   return (
     <>
-      <img src="/rep/rep-social-logo.png" alt="REP Social" className="rep-so-claro h-[36px] w-auto self-start" />
-      <img src="/rep/rep-social-logo-branca.png" alt="REP Social" className="rep-so-escuro h-[36px] w-auto self-start" />
+      <img src="/rep-social-logo.png" alt="REP Social" className="rep-so-claro h-[36px] w-auto self-start" />
+      <img src="/rep-social-logo-branca.png" alt="REP Social" className="rep-so-escuro h-[36px] w-auto self-start" />
     </>
   );
 };
@@ -137,7 +143,7 @@ def logos() -> None:
     escrever(SRC / "components" / "ui" / "logo-text.component.tsx", LOGO_TEXTO)
     for arq in arquivos_codigo(SRC):
         texto = arq.read_text(encoding="utf-8")
-        novo = texto.replace("'/postiz.svg'", "'/rep/rep-social-simbolo.png'").replace('"/postiz.svg"', '"/rep/rep-social-simbolo.png"')
+        novo = texto.replace("'/postiz.svg'", "'/rep-social-simbolo.png'").replace('"/postiz.svg"', '"/rep-social-simbolo.png"')
         escrever(arq, novo, texto)
 
 
@@ -206,11 +212,39 @@ def nome() -> None:
 
 
 # 5) Cores
+HEX_RX = re.compile(r"#[0-9a-fA-F]{6}\b")
+
+
+def verde_equivalente(hexa: str) -> str:
+    """Roxo do Postiz (matiz 250 a 275) vira o verde REP de luminosidade parecida.
+
+    Fica de fora o índigo de marcas de terceiros (Stripe, Mastodon, matiz < 250).
+    """
+    explicita = CORES.get(hexa.lower())
+    if explicita:
+        return explicita
+    r, g, b = (int(hexa[i:i + 2], 16) / 255 for i in (1, 3, 5))
+    matiz, luz, sat = colorsys.rgb_to_hls(r, g, b)
+    if not (250 <= matiz * 360 <= 275 and sat > 0.35):
+        return hexa
+    if luz < 0.35:
+        return "#23331A"
+    if luz < 0.55:
+        return VERDE
+    if luz < 0.68:
+        return "#6B9E2F"
+    if luz < 0.82:
+        return VERDE_CLARO
+    if luz < 0.9:
+        return "#DCEBC8"
+    return VERDE_FUNDO
+
+
 def cores() -> None:
-    rx = re.compile("|".join(re.escape(k) for k in CORES), re.I)
-    for arq in arquivos_codigo(SRC, SHARED):
+    svgs = [p for p in PUBLIC.glob("*.svg")]
+    for arq in list(arquivos_codigo(SRC, SHARED)) + svgs:
         texto = arq.read_text(encoding="utf-8")
-        novo = rx.sub(lambda m: CORES[m.group(0).lower()], texto)
+        novo = HEX_RX.sub(lambda m: verde_equivalente(m.group(0)), texto)
         escrever(arq, novo, texto)
     # tema claro no papel da REP + utilitários de logo por tema
     scss = SRC / "app" / "colors.scss"
@@ -262,6 +296,87 @@ export const jakartaSans = localFont({
         trocar(i18n, [("export const fallbackLng = 'en';", "export const fallbackLng = 'pt';"), ("  'pt',\n", "  'en',\n")])
 
 
+# 7) Cadastro fechado, mas convite funciona
+# No Postiz, DISABLE_REGISTRATION=true bloqueia também quem recebeu convite da
+# equipe. Aqui o cadastro passa quando há convite válido: o cookie "org" é um
+# JWT assinado com prazo, conferido no backend por getOrgFromCookie().
+def convites() -> None:
+    servico = RAIZ / "apps" / "backend" / "src" / "services" / "auth" / "auth.service.ts"
+    trocar(
+        servico,
+        [
+            (
+                """        if (!(await this.canRegister(provider))) {
+          throw new Error('Registration is disabled');
+        }
+
+        const create = await this._organizationService.createOrgAndUser(""",
+                """        // REP Social: convite válido (JWT assinado em addToOrg) libera o cadastro
+        const convidado = !!addToOrg && typeof addToOrg !== 'boolean';
+        if (!convidado && !(await this.canRegister(provider))) {
+          throw new Error('Registration is disabled');
+        }
+
+        const create = await this._organizationService.createOrgAndUser(""",
+            )
+        ],
+    )
+    pagina = SRC / "app" / "(app)" / "auth" / "page.tsx"
+    trocar(
+        pagina,
+        [
+            (
+                "import { internalFetch } from '@gitroom/helpers/utils/internal.fetch';\n",
+                "import { internalFetch } from '@gitroom/helpers/utils/internal.fetch';\nimport { cookies } from 'next/headers';\n",
+            ),
+            (
+                "  if (process.env.DISABLE_REGISTRATION === 'true') {\n    const canRegister",
+                "  // REP Social: quem chegou por convite (cookie org) pode se cadastrar;\n  // o backend confere a assinatura e o prazo do convite\n  const convite = !!(await cookies()).get('org')?.value;\n  if (process.env.DISABLE_REGISTRATION === 'true' && !convite) {\n    const canRegister",
+            ),
+        ],
+    )
+
+
+# 8) Login só com e-mail e senha (sem Google nem "Cadastrar-se") e bandeira do Brasil
+def login_e_idioma() -> None:
+    login = SRC / "components" / "auth" / "login.tsx"
+    texto = login.read_text(encoding="utf-8")
+    novo = texto
+    marcador = "{/* REP Social: provedores externos só com OIDC configurado */}"
+    if marcador not in novo:
+        inicio = novo.find("          <div className=\"text-[14px] mt-[32px] mb-[12px]\">")
+        abre_col = novo.find("          <div className=\"flex flex-col\">\n", inicio)
+        campos = novo.find("            <div className=\"flex flex-col gap-[12px]\">", abre_col)
+        if min(inicio, abre_col, campos) < 0:
+            sys.exit("ERRO: bloco de provedores do login não encontrado (o Postiz mudou o login?)")
+        continuar = novo[inicio:abre_col]
+        provedores = novo[abre_col + len("          <div className=\"flex flex-col\">\n"):campos]
+        novo = (
+            novo[:inicio]
+            + "          <div className=\"flex flex-col\">\n"
+            + f"            {marcador}\n"
+            + "            {genericOauth && (\n              <>\n"
+            + continuar
+            + provedores
+            + "              </>\n            )}\n"
+            + novo[campos:]
+        )
+    novo = re.sub(
+        r"\n\s*<p className=\"mt-4 text-sm\">\s*\{t\('don_t_have_an_account'.*?</p>",
+        "",
+        novo,
+        flags=re.S,
+    )
+    escrever(login, novo, texto)
+    trocar(
+        SRC / "components" / "layout" / "language.component.tsx",
+        [(
+            "  if (languageCode === 'en') return 'GB';\n",
+            "  if (languageCode === 'en') return 'GB';\n  if (languageCode === 'pt') return 'BR';\n",
+        )],
+    )
+
+
 def main() -> None:
     if not (FRONT / "src").is_dir():
         sys.exit("ERRO: rode a partir de um checkout do Postiz (apps/frontend/src não encontrado)")
@@ -271,6 +386,8 @@ def main() -> None:
     nome()
     cores()
     padroes()
+    convites()
+    login_e_idioma()
     print(f"Marca REP Social aplicada: {len(set(alteracoes))} arquivos alterados.")
 
 

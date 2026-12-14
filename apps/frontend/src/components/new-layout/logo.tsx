@@ -4,7 +4,7 @@
 export const Logo = () => {
   return (
     <img
-      src="/rep/rep-social-simbolo.png"
+      src="/rep-social-simbolo.png"
       alt="REP Social"
       width={44}
       height={35}

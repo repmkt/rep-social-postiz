@@ -10,7 +10,7 @@ export const LogoTextComponent = ({
   if (tema !== 'auto') {
     return (
       <img
-        src={tema === 'escuro' ? '/rep/rep-social-logo-branca.png' : '/rep/rep-social-logo.png'}
+        src={tema === 'escuro' ? '/rep-social-logo-branca.png' : '/rep-social-logo.png'}
         alt="REP Social"
         className="h-[36px] w-auto self-start"
       />
@@ -18,8 +18,8 @@ export const LogoTextComponent = ({
   }
   return (
     <>
-      <img src="/rep/rep-social-logo.png" alt="REP Social" className="rep-so-claro h-[36px] w-auto self-start" />
-      <img src="/rep/rep-social-logo-branca.png" alt="REP Social" className="rep-so-escuro h-[36px] w-auto self-start" />
+      <img src="/rep-social-logo.png" alt="REP Social" className="rep-so-claro h-[36px] w-auto self-start" />
+      <img src="/rep-social-logo-branca.png" alt="REP Social" className="rep-so-escuro h-[36px] w-auto self-start" />
     </>
   );
 };

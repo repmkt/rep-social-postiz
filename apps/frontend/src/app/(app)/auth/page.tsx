@@ -1,4 +1,5 @@
 import { internalFetch } from '@gitroom/helpers/utils/internal.fetch';
+import { cookies } from 'next/headers';
 export const dynamic = 'force-dynamic';
 import { Register } from '@gitroom/frontend/components/auth/register';
 import { Metadata } from 'next';
@@ -12,7 +13,10 @@ export const metadata: Metadata = {
 };
 export default async function Auth(params: {searchParams: Promise<{provider: string}>}) {
   const t = await getT();
-  if (process.env.DISABLE_REGISTRATION === 'true') {
+  // REP Social: quem chegou por convite (cookie org) pode se cadastrar;
+  // o backend confere a assinatura e o prazo do convite
+  const convite = !!(await cookies()).get('org')?.value;
+  if (process.env.DISABLE_REGISTRATION === 'true' && !convite) {
     const canRegister = (
       await (await internalFetch('/auth/can-register')).json()
     ).register;

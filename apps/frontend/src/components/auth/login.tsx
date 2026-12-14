@@ -75,10 +75,13 @@ export function Login() {
               {t('sign_in', 'Sign In')}
             </h1>
           </div>
+          <div className="flex flex-col">
+            {/* REP Social: provedores externos só com OIDC configurado */}
+            {genericOauth && (
+              <>
           <div className="text-[14px] mt-[32px] mb-[12px]">
             {t('continue_with', 'Continue With')}
           </div>
-          <div className="flex flex-col">
             {isGeneral && genericOauth ? (
               <OauthProvider />
             ) : !isGeneral ? (
@@ -99,6 +102,8 @@ export function Login() {
                 <div className="px-[16px]">{t('or', 'or')}</div>
               </div>
             </div>
+              </>
+            )}
             <div className="flex flex-col gap-[12px]">
               <div className="text-textColor">
                 <Input
@@ -143,12 +148,6 @@ export function Login() {
                     {t('sign_in_1', 'Sign in')}
                   </Button>
                 </div>
-                <p className="mt-4 text-sm">
-                  {t('don_t_have_an_account', "Don't Have An Account?")}&nbsp;
-                  <Link href="/auth" className="underline cursor-pointer">
-                    {t('sign_up', 'Sign Up')}
-                  </Link>
-                </p>
                 <p className="mt-4 text-sm">
                   <Link
                     href="/auth/forgot"

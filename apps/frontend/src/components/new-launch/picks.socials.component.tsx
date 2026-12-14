@@ -166,7 +166,7 @@ export const PicksSocialsComponent: FC<{
                       (p) => p.integration.id === integration.id
                     ) === -1
                       ? 'border-transparent'
-                      : 'border-[#622FF6]',
+                      : 'border-[#6B9E2F]',
                     !isBrandMark(integration.identifier) &&
                       dimChannel(integration)
                   )}

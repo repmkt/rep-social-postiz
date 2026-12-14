@@ -58,7 +58,9 @@ export class AuthService {
           throw new Error('Email already exists');
         }
 
-        if (!(await this.canRegister(provider))) {
+        // REP Social: convite válido (JWT assinado em addToOrg) libera o cadastro
+        const convidado = !!addToOrg && typeof addToOrg !== 'boolean';
+        if (!convidado && !(await this.canRegister(provider))) {
           throw new Error('Registration is disabled');
         }
 
