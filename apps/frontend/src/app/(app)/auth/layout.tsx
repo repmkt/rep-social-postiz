@@ -26,6 +26,12 @@ export default async function AuthLayout({
           <div className="w-full max-w-[440px] mx-auto justify-center gap-[20px] h-full flex flex-col text-white">
             <LogoTextComponent tema="escuro" />
             <div className="flex">{children}</div>
+            <div className="text-[12px] text-[#85857E]">
+              REP Performance Digital · baseado no Postiz (AGPL-3.0) ·{' '}
+              <a className="underline" href="https://github.com/repmkt/rep-social-postiz/tree/rep" target="_blank" rel="noreferrer">
+                código-fonte
+              </a>
+            </div>
           </div>
         </div>
         <div className="flex-1 hidden lg:flex flex-col justify-center px-[64px] gap-[20px]">
@@ -35,12 +41,6 @@ export default async function AuthLayout({
           </div>
           <div className="text-[18px] text-[#B5B5AE] max-w-[560px]">
             Calendário, aprovação e agendamento de posts em um só lugar.
-          </div>
-          <div className="text-[12px] text-[#85857E] mt-[24px]">
-            REP Performance Digital · baseado no Postiz (AGPL-3.0) ·{' '}
-            <a className="underline" href="https://github.com/repmkt/rep-social-postiz" target="_blank" rel="noreferrer">
-              código-fonte
-            </a>
           </div>
         </div>
       </div>

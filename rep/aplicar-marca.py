@@ -23,7 +23,7 @@ SHARED = RAIZ / "libraries" / "react-shared-libraries" / "src"
 LOCALES = SHARED / "translation" / "locales"
 
 NOME = "REP Social"
-FONTE_CODIGO = "https://github.com/repmkt/rep-social-postiz"
+FONTE_CODIGO = "https://github.com/repmkt/rep-social-postiz/tree/rep"
 
 # Paleta REP (rep-design-system/tokens/rep-tokens.css)
 VERDE = "#4A7A1E"        # verde bisturi: botões e destaques
@@ -162,18 +162,24 @@ def login() -> None:
           <div className="text-[18px] text-[#B5B5AE] max-w-[560px]">
             Calendário, aprovação e agendamento de posts em um só lugar.
           </div>
-          <div className="text-[12px] text-[#85857E] mt-[24px]">
-            REP Performance Digital · baseado no Postiz (AGPL-3.0) ·{' '}
-            <a className="underline" href="FONTE_CODIGO" target="_blank" rel="noreferrer">
-              código-fonte
-            </a>
-          </div>
         </div>""".replace("FONTE_CODIGO", FONTE_CODIGO),
         novo,
         flags=re.S,
     )
-    if "REP Performance Digital" not in novo:
+    if "Calendário, aprovação e agendamento" not in novo:
         sys.exit("ERRO: bloco de depoimentos do login não encontrado (o Postiz mudou o layout?)")
+    # crédito AGPL no cartão do formulário: visível em qualquer tela, inclusive celular
+    credito = """            <div className="flex">{children}</div>
+            <div className="text-[12px] text-[#85857E]">
+              REP Performance Digital · baseado no Postiz (AGPL-3.0) ·{' '}
+              <a className="underline" href="FONTE_CODIGO" target="_blank" rel="noreferrer">
+                código-fonte
+              </a>
+            </div>""".replace("FONTE_CODIGO", FONTE_CODIGO)
+    if "código-fonte" not in novo:
+        if '            <div className="flex">{children}</div>' not in novo:
+            sys.exit("ERRO: cartão do formulário de login não encontrado")
+        novo = novo.replace('            <div className="flex">{children}</div>', credito, 1)
     novo = novo.replace(
         "import { TestimonialComponent } from '@gitroom/frontend/components/auth/testimonial.component';\n", ""
     )
@@ -243,6 +249,10 @@ def verde_equivalente(hexa: str) -> str:
 def cores() -> None:
     svgs = [p for p in PUBLIC.glob("*.svg")]
     for arq in list(arquivos_codigo(SRC, SHARED)) + svgs:
+        # paletas das redes (ex.: fundos de post do Facebook) são dados das
+        # plataformas, não a marca do Postiz: ficam como estão
+        if "/providers/" in arq.as_posix():
+            continue
         texto = arq.read_text(encoding="utf-8")
         novo = HEX_RX.sub(lambda m: verde_equivalente(m.group(0)), texto)
         escrever(arq, novo, texto)
@@ -311,8 +321,16 @@ def convites() -> None:
         }
 
         const create = await this._organizationService.createOrgAndUser(""",
-                """        // REP Social: convite válido (JWT assinado em addToOrg) libera o cadastro
-        const convidado = !!addToOrg && typeof addToOrg !== 'boolean';
+                """        // REP Social: com o cadastro fechado, só passa quem tem convite válido
+        // (JWT assinado, no prazo) emitido para este mesmo e-mail. Como o e-mail
+        // é único, o mesmo convite não cria uma segunda conta.
+        const conviteEmail =
+          addToOrg && typeof addToOrg !== 'boolean'
+            ? (addToOrg as { email?: string }).email
+            : undefined;
+        const convidado =
+          !!conviteEmail &&
+          conviteEmail.toLowerCase() === body.email.toLowerCase();
         if (!convidado && !(await this.canRegister(provider))) {
           throw new Error('Registration is disabled');
         }
@@ -377,6 +395,32 @@ def login_e_idioma() -> None:
     )
 
 
+# 9) Depois do login: a versão no rodapé do calendário leva ao código-fonte (AGPL §13)
+def versao_com_fonte() -> None:
+    trocar(
+        SRC / "components" / "launches" / "launches.component.tsx",
+        [(
+            """              <div>
+                {process.env.NEXT_PUBLIC_VERSION
+                  ? process.env.NEXT_PUBLIC_VERSION
+                  : ''}
+              </div>""",
+            """              <a
+                href="FONTE_CODIGO"
+                target="_blank"
+                rel="noreferrer"
+                title="Código-fonte do REP Social (AGPL-3.0)"
+                className="hover:underline"
+              >
+                {process.env.NEXT_PUBLIC_VERSION
+                  ? process.env.NEXT_PUBLIC_VERSION
+                  : ''}{' '}
+                · código-fonte
+              </a>""".replace("FONTE_CODIGO", FONTE_CODIGO),
+        )],
+    )
+
+
 def main() -> None:
     if not (FRONT / "src").is_dir():
         sys.exit("ERRO: rode a partir de um checkout do Postiz (apps/frontend/src não encontrado)")
@@ -388,6 +432,7 @@ def main() -> None:
     padroes()
     convites()
     login_e_idioma()
+    versao_com_fonte()
     print(f"Marca REP Social aplicada: {len(set(alteracoes))} arquivos alterados.")
 
 

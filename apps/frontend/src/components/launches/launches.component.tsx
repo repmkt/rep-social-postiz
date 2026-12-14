@@ -771,11 +771,18 @@ export const LaunchesComponent = () => {
               {billingEnabled && user?.isLifetime && (
                 <div>{capitalize(user?.tier?.current || '')} tier</div>
               )}
-              <div>
+              <a
+                href="https://github.com/repmkt/rep-social-postiz/tree/rep"
+                target="_blank"
+                rel="noreferrer"
+                title="Código-fonte do REP Social (AGPL-3.0)"
+                className="hover:underline"
+              >
                 {process.env.NEXT_PUBLIC_VERSION
                   ? process.env.NEXT_PUBLIC_VERSION
-                  : ''}
-              </div>
+                  : ''}{' '}
+                · código-fonte
+              </a>
             </div>
           </div>
         </div>

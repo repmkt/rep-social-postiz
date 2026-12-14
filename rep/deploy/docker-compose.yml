@@ -22,7 +22,6 @@ services:
       IS_GENERAL: 'true'
       # cadastro público desligado: a equipe entra por convite
       DISABLE_REGISTRATION: ${REP_SOCIAL_DISABLE_REGISTRATION:-true}
-      NOT_SECURED: ${REP_SOCIAL_NOT_SECURED:-}
       STORAGE_PROVIDER: local
       UPLOAD_DIRECTORY: /uploads
       NEXT_PUBLIC_UPLOAD_DIRECTORY: /uploads
@@ -42,6 +41,7 @@ services:
       TIKTOK_CLIENT_ID: ${TIKTOK_CLIENT_ID:-}
       TIKTOK_CLIENT_SECRET: ${TIKTOK_CLIENT_SECRET:-}
       # e-mail de convite (opcional; sem ele o convite sai como link para copiar)
+      EMAIL_PROVIDER: ${EMAIL_PROVIDER:-}
       RESEND_API_KEY: ${RESEND_API_KEY:-}
       EMAIL_FROM_ADDRESS: ${EMAIL_FROM_ADDRESS:-}
       EMAIL_FROM_NAME: REP Social

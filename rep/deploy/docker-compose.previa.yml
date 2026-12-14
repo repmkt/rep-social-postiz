@@ -1,0 +1,8 @@
+# Só para prévia local (http://localhost:4007, sem HTTPS). Nunca usar em produção:
+# NOT_SECURED desliga as proteções dos cookies de login.
+# Uso: REP_SOCIAL_TAG=<tag> docker compose -f docker-compose.yml -f docker-compose.previa.yml \
+#        --env-file <previa.env> --env-file ~/.rep-server/rep-social.env up -d
+services:
+  postiz:
+    environment:
+      NOT_SECURED: 'true'

@@ -58,8 +58,16 @@ export class AuthService {
           throw new Error('Email already exists');
         }
 
-        // REP Social: convite válido (JWT assinado em addToOrg) libera o cadastro
-        const convidado = !!addToOrg && typeof addToOrg !== 'boolean';
+        // REP Social: com o cadastro fechado, só passa quem tem convite válido
+        // (JWT assinado, no prazo) emitido para este mesmo e-mail. Como o e-mail
+        // é único, o mesmo convite não cria uma segunda conta.
+        const conviteEmail =
+          addToOrg && typeof addToOrg !== 'boolean'
+            ? (addToOrg as { email?: string }).email
+            : undefined;
+        const convidado =
+          !!conviteEmail &&
+          conviteEmail.toLowerCase() === body.email.toLowerCase();
         if (!convidado && !(await this.canRegister(provider))) {
           throw new Error('Registration is disabled');
         }
