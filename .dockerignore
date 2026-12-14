@@ -21,3 +21,5 @@ dist
 .git
 .github
 reports
+# REP Social: foto licenciada, entra só por volume
+rep/deploy/privado/

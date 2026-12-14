@@ -545,6 +545,14 @@ def login_sem_rotulos() -> None:
     )
 
 
+# 14) A foto licenciada do login (rep/deploy/privado) nunca entra na imagem Docker
+def dockerignore() -> None:
+    arq = RAIZ / ".dockerignore"
+    texto = arq.read_text(encoding="utf-8")
+    if "rep/deploy/privado/" not in texto:
+        escrever(arq, texto.rstrip("\n") + "\n# REP Social: foto licenciada, entra só por volume\nrep/deploy/privado/\n", texto)
+
+
 def main() -> None:
     if not (FRONT / "src").is_dir():
         sys.exit("ERRO: rode a partir de um checkout do Postiz (apps/frontend/src não encontrado)")
@@ -557,6 +565,7 @@ def main() -> None:
     convites()
     login_e_idioma()
     login_sem_rotulos()
+    dockerignore()
     versao_com_fonte()
     print(f"Marca REP Social aplicada: {len(set(alteracoes))} arquivos alterados.")
 

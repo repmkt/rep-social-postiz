@@ -33,3 +33,19 @@ rep/deploy/subir.sh v2.26.4-rep1        # sobe ou atualiza os containers
 rep/atualizar.sh v2.27.0 1              # nova versão do Postiz + marca REP + imagem rep-social:v2.27.0-rep1
 rep/deploy/subir.sh v2.27.0-rep1
 ```
+
+## Foto do login
+
+A foto do painel direito do login vem do Magnific (licença da REP) e **não pode ir para o GitHub**.
+O repositório leva só um fundo preto (`rep/marca/rep-social-login-fundo.jpg`). A foto real fica em
+`rep/deploy/privado/rep-social-login-fundo.jpg` (fora do git e do contexto do Docker) e entra no
+container por volume. Para trocar: `cp nova.jpg rep/deploy/privado/rep-social-login-fundo.jpg`
+(use `cp`, não `mv`) e `docker restart rep-social`. Sem a foto, `subir.sh` usa o fundo preto.
+
+## E-mail
+
+`EMAIL_PROVIDER=resend` (remetente `no-reply@envios.rep-mkt.com.br`). Com e-mail ligado, conta nova
+criada por convite só entra depois de clicar no link de ativação. Pendente (P2 da revisão Codex,
+comportamento do Postiz): se o Resend falhar, o erro fica só no log (`docker logs rep-social`) e a
+pessoa não recebe a ativação; depois de ativar, ela pode cair primeiro na organização pessoal e
+precisa trocar para "REP Performance Digital" no seletor de organização.
