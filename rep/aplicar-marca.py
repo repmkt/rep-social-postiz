@@ -90,6 +90,9 @@ def assets() -> None:
     shutil.copyfile(MARCA / "favicon.png", PUBLIC / "favicon.png")
     shutil.copyfile(MARCA / "favicon.png", PUBLIC / "postiz-fav.png")
     shutil.copyfile(MARCA / "apple-icon.png", PUBLIC / "apple-icon.png")
+    # foto do login: no repositório só um fundo preto (a foto do Magnific é licenciada e
+    # não pode ir para o GitHub); a foto real entra por volume, ver rep/deploy
+    shutil.copyfile(MARCA / "rep-social-login-fundo.jpg", PUBLIC / "rep-social-login-fundo.jpg")
     fonte = SRC / "fonts" / "outfit"
     fonte.mkdir(exist_ok=True)
     shutil.copyfile(MARCA / "Outfit.ttf", fonte / "Outfit.ttf")
@@ -156,12 +159,19 @@ def login() -> None:
     novo = texto.replace("<LogoTextComponent />", '<LogoTextComponent tema="escuro" />')
     novo = re.sub(
         r'<div className="text-\[36px\] flex-1 pt-\[88px\] hidden lg:flex flex-col items-center">.*?<TestimonialComponent />\s*</div>',
-        """<div className="flex-1 hidden lg:flex flex-col justify-center px-[64px] gap-[20px]">
-          <div className="text-[44px] leading-[1.15] font-[600] max-w-[620px]">
+        """<div
+          className="flex-1 hidden lg:flex flex-col justify-start rounded-[12px] overflow-hidden pt-[88px] px-[64px] gap-[20px] bg-black bg-no-repeat"
+          style={{
+            backgroundImage: "url('/rep-social-login-fundo.jpg')",
+            backgroundPosition: '75% 100%',
+            backgroundSize: 'auto 74%',
+          }}
+        >
+          <div className="text-[clamp(30px,2.6vw,44px)] leading-[1.15] font-[600] max-w-[560px]">
             Planejamento e publicação das redes sociais dos clientes da{' '}
             <span className="text-[#8CC63F]">REP</span>.
           </div>
-          <div className="text-[18px] text-[#B5B5AE] max-w-[560px]">
+          <div className="text-[18px] text-[#D6D6CF] max-w-[560px]">
             Calendário, aprovação e agendamento de posts em um só lugar.
           </div>
         </div>""".replace("FONTE_CODIGO", FONTE_CODIGO),
@@ -523,6 +533,18 @@ def versao_com_fonte() -> None:
     )
 
 
+# 13) Login sem os rótulos acima dos campos (o placeholder já diz o que é; aprovado em 14/12/2026)
+def login_sem_rotulos() -> None:
+    campo = "                <Input\n                  label=\"{}\"\n                  {}=\"{}\""
+    trocar(
+        SRC / "components" / "auth" / "login.tsx",
+        [
+            (campo.format("Email", "translationKey", "label_email"), campo.format("", "aria-label", "E-mail")),
+            (campo.format("Password", "translationKey", "label_password"), campo.format("", "aria-label", "Senha")),
+        ],
+    )
+
+
 def main() -> None:
     if not (FRONT / "src").is_dir():
         sys.exit("ERRO: rode a partir de um checkout do Postiz (apps/frontend/src não encontrado)")
@@ -534,6 +556,7 @@ def main() -> None:
     padroes()
     convites()
     login_e_idioma()
+    login_sem_rotulos()
     versao_com_fonte()
     print(f"Marca REP Social aplicada: {len(set(alteracoes))} arquivos alterados.")
 

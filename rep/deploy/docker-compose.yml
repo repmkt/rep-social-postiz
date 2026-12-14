@@ -48,6 +48,13 @@ services:
     volumes:
       - rep-social-config:/config/
       - rep-social-uploads:/uploads/
+      # foto do login (Magnific, licenciada): fica fora do GitHub, em rep/deploy/privado/
+      - type: bind
+        source: ./privado/rep-social-login-fundo.jpg
+        target: /app/apps/frontend/public/rep-social-login-fundo.jpg
+        read_only: true
+        bind:
+          create_host_path: false
     ports:
       - '127.0.0.1:4007:5000'
     networks:

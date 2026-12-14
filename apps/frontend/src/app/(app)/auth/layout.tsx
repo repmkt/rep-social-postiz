@@ -34,12 +34,19 @@ export default async function AuthLayout({
             </div>
           </div>
         </div>
-        <div className="flex-1 hidden lg:flex flex-col justify-center px-[64px] gap-[20px]">
-          <div className="text-[44px] leading-[1.15] font-[600] max-w-[620px]">
+        <div
+          className="flex-1 hidden lg:flex flex-col justify-start rounded-[12px] overflow-hidden pt-[88px] px-[64px] gap-[20px] bg-black bg-no-repeat"
+          style={{
+            backgroundImage: "url('/rep-social-login-fundo.jpg')",
+            backgroundPosition: '75% 100%',
+            backgroundSize: 'auto 74%',
+          }}
+        >
+          <div className="text-[clamp(30px,2.6vw,44px)] leading-[1.15] font-[600] max-w-[560px]">
             Planejamento e publicação das redes sociais dos clientes da{' '}
             <span className="text-[#8CC63F]">REP</span>.
           </div>
-          <div className="text-[18px] text-[#B5B5AE] max-w-[560px]">
+          <div className="text-[18px] text-[#D6D6CF] max-w-[560px]">
             Calendário, aprovação e agendamento de posts em um só lugar.
           </div>
         </div>

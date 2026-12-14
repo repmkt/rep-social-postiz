@@ -107,15 +107,15 @@ export function Login() {
             <div className="flex flex-col gap-[12px]">
               <div className="text-textColor">
                 <Input
-                  label="Email"
-                  translationKey="label_email"
+                  label=""
+                  aria-label="E-mail"
                   {...form.register('email')}
                   type="email"
                   placeholder={t('email_address', 'Email Address')}
                 />
                 <Input
-                  label="Password"
-                  translationKey="label_password"
+                  label=""
+                  aria-label="Senha"
                   {...form.register('password')}
                   autoComplete="off"
                   type="password"

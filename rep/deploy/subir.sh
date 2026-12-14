@@ -7,6 +7,9 @@ export REP_SOCIAL_TAG="${1:?informe a tag da imagem, ex.: v2.26.4-rep2}"
 SEGREDOS="$HOME/.rep-server/rep-social.env"
 PUBLICO="$(pwd)/publico.env"
 [ -f "$SEGREDOS" ] || { echo "faltam os segredos em $SEGREDOS"; exit 1; }
+# foto do login: sem a foto licenciada, usa o fundo preto do repositório
+mkdir -p privado
+[ -f privado/rep-social-login-fundo.jpg ] || cp ../marca/rep-social-login-fundo.jpg privado/
 docker image inspect "rep-social:$REP_SOCIAL_TAG" >/dev/null
 docker compose -f docker-compose.yml --env-file "$PUBLICO" --env-file "$SEGREDOS" up -d
 echo "aguardando o app responder..."
