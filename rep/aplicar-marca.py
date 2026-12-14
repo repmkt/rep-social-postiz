@@ -380,6 +380,42 @@ def convites() -> None:
             "  // REP Social: o convite é marcado em user.inviteId quando aceito (ver addUserToOrg)\n  async conviteJaUsado(id: string) {\n    return !!(await this._user.model.user.findFirst({\n      where: { inviteId: id },\n      select: { id: true },\n    }));\n  }\n\n  async addUserToOrg(\n",
         )],
     )
+    # quem já tem conta também só aceita convite emitido para o próprio e-mail
+    # (no login com convite e no join-org com sessão aberta)
+    trocar(
+        servico,
+        [(
+            """      const addedOrg =
+        addToOrg && typeof addToOrg !== 'boolean'
+          ? await this._organizationService.addUserToOrg(""",
+            """      // REP Social: convite só vale para o e-mail convidado
+      const addedOrg =
+        addToOrg &&
+        typeof addToOrg !== 'boolean' &&
+        (addToOrg as { email?: string }).email?.toLowerCase() ===
+          user.email.toLowerCase()
+          ? await this._organizationService.addUserToOrg(""",
+        )],
+    )
+    trocar(
+        RAIZ / "apps" / "backend" / "src" / "api" / "routes" / "users.controller.ts",
+        [(
+            """    const getOrgFromCookie = this._authService.getOrgFromCookie(org);
+
+    if (!getOrgFromCookie) {
+      return response.status(200).json({ id: null });
+    }""",
+            """    const getOrgFromCookie = this._authService.getOrgFromCookie(org);
+
+    // REP Social: convite só vale para o e-mail convidado
+    if (
+      !getOrgFromCookie ||
+      getOrgFromCookie.email?.toLowerCase() !== user.email?.toLowerCase()
+    ) {
+      return response.status(200).json({ id: null });
+    }""",
+        )],
+    )
     # convite por link também exige o e-mail da pessoa (o cadastro confere o e-mail)
     trocar(
         RAIZ / "libraries" / "nestjs-libraries" / "src" / "dtos" / "settings" / "add.team.member.dto.ts",

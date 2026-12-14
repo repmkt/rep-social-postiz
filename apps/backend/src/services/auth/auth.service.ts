@@ -123,8 +123,12 @@ export class AuthService {
       // unactivated. Activation remains required to actually use it: the throw
       // below (and the auth middleware) keep an unactivated user out until they
       // verify their email.
+      // REP Social: convite só vale para o e-mail convidado
       const addedOrg =
-        addToOrg && typeof addToOrg !== 'boolean'
+        addToOrg &&
+        typeof addToOrg !== 'boolean' &&
+        (addToOrg as { email?: string }).email?.toLowerCase() ===
+          user.email.toLowerCase()
           ? await this._organizationService.addUserToOrg(
               user.id,
               addToOrg.id,
@@ -452,8 +456,12 @@ export class AuthService {
       // Existing user signing in via OAuth while holding a valid team invite.
       // This path bypasses routeAuth, so join the inviting org here too (OAuth
       // accounts are always activated, so there is no activation gate to clear).
+      // REP Social: convite só vale para o e-mail convidado
       const addedOrg =
-        addToOrg && typeof addToOrg !== 'boolean'
+        addToOrg &&
+        typeof addToOrg !== 'boolean' &&
+        (addToOrg as { email?: string }).email?.toLowerCase() ===
+          user.email.toLowerCase()
           ? await this._organizationService.addUserToOrg(
               checkExists.id,
               addToOrg.id,

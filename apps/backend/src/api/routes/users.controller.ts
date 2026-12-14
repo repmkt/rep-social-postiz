@@ -292,7 +292,11 @@ export class UsersController {
   ) {
     const getOrgFromCookie = this._authService.getOrgFromCookie(org);
 
-    if (!getOrgFromCookie) {
+    // REP Social: convite só vale para o e-mail convidado
+    if (
+      !getOrgFromCookie ||
+      getOrgFromCookie.email?.toLowerCase() !== user.email?.toLowerCase()
+    ) {
       return response.status(200).json({ id: null });
     }
 
