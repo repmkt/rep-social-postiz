@@ -416,6 +416,22 @@ def convites() -> None:
     }""",
         )],
     )
+    trocar(
+        servico,
+        [(
+            """    const addedOrg =
+      addToOrg && typeof addToOrg !== 'boolean'
+        ? await this._organizationService.addUserToOrg(""",
+            """    // REP Social: convite só vale para o e-mail convidado (login por provedor)
+    const addedOrg =
+      addToOrg &&
+      typeof addToOrg !== 'boolean' &&
+      !!user.email &&
+      (addToOrg as { email?: string }).email?.toLowerCase() ===
+        user.email.toLowerCase()
+        ? await this._organizationService.addUserToOrg(""",
+        )],
+    )
     # convite por link também exige o e-mail da pessoa (o cadastro confere o e-mail)
     trocar(
         RAIZ / "libraries" / "nestjs-libraries" / "src" / "dtos" / "settings" / "add.team.member.dto.ts",

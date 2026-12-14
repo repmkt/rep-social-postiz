@@ -152,8 +152,13 @@ export class AuthService {
       pixel
     );
 
+    // REP Social: convite só vale para o e-mail convidado (login por provedor)
     const addedOrg =
-      addToOrg && typeof addToOrg !== 'boolean'
+      addToOrg &&
+      typeof addToOrg !== 'boolean' &&
+      !!user.email &&
+      (addToOrg as { email?: string }).email?.toLowerCase() ===
+        user.email.toLowerCase()
         ? await this._organizationService.addUserToOrg(
             user.id,
             addToOrg.id,
