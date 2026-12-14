@@ -61,8 +61,10 @@ def trocar(caminho: Path, pares: list[tuple[str, str]], obrigatorio: bool = True
     texto = caminho.read_text(encoding="utf-8")
     novo = texto
     for velho, troca in pares:
-        if troca in novo:
+        if troca and troca in novo:
             continue  # já aplicado (o script roda de novo a cada atualização)
+        if not troca and velho not in novo:
+            continue  # remoção já aplicada
         if velho not in novo:
             if obrigatorio:
                 sys.exit(f"ERRO: trecho não encontrado em {caminho.relative_to(RAIZ)}: {velho[:80]!r}")
@@ -334,6 +336,15 @@ def convites() -> None:
         if (!convidado && !(await this.canRegister(provider))) {
           throw new Error('Registration is disabled');
         }
+        // convite já aceito não cria conta nova (nem órfã, fora da equipe)
+        if (
+          convidado &&
+          (await this._organizationService.conviteJaUsado(
+            (addToOrg as { id: string }).id
+          ))
+        ) {
+          throw new Error('Este convite já foi usado');
+        }
 
         const create = await this._organizationService.createOrgAndUser(""",
             )
@@ -352,6 +363,45 @@ def convites() -> None:
                 "  // REP Social: quem chegou por convite (cookie org) pode se cadastrar;\n  // o backend confere a assinatura e o prazo do convite\n  const convite = !!(await cookies()).get('org')?.value;\n  if (process.env.DISABLE_REGISTRATION === 'true' && !convite) {\n    const canRegister",
             ),
         ],
+    )
+
+    # serviço e repositório: consulta se o convite já foi aceito (mesma regra do addUserToOrg)
+    trocar(
+        RAIZ / "libraries" / "nestjs-libraries" / "src" / "database" / "prisma" / "organizations" / "organization.service.ts",
+        [(
+            "  addUserToOrg(\n",
+            "  // REP Social: usado no cadastro por convite (auth.service)\n  conviteJaUsado(id: string) {\n    return this._organizationRepository.conviteJaUsado(id);\n  }\n\n  addUserToOrg(\n",
+        )],
+    )
+    trocar(
+        RAIZ / "libraries" / "nestjs-libraries" / "src" / "database" / "prisma" / "organizations" / "organization.repository.ts",
+        [(
+            "  async addUserToOrg(\n",
+            "  // REP Social: o convite é marcado em user.inviteId quando aceito (ver addUserToOrg)\n  async conviteJaUsado(id: string) {\n    return !!(await this._user.model.user.findFirst({\n      where: { inviteId: id },\n      select: { id: true },\n    }));\n  }\n\n  async addUserToOrg(\n",
+        )],
+    )
+    # convite por link também exige o e-mail da pessoa (o cadastro confere o e-mail)
+    trocar(
+        RAIZ / "libraries" / "nestjs-libraries" / "src" / "dtos" / "settings" / "add.team.member.dto.ts",
+        [("  @ValidateIf((o) => o.sendEmail)\n", ""), ("  ValidateIf,\n", "")],
+    )
+    trocar(
+        SRC / "components" / "settings" / "teams.component.tsx",
+        [(
+            """          {sendEmail && (
+            <Input
+              label="Email"
+              placeholder={t('enter_email', 'Enter email')}
+              name="email"
+            />
+          )}""",
+            """          {/* REP Social: e-mail sempre obrigatório, o convite só vale para ele */}
+          <Input
+            label="Email"
+            placeholder={t('enter_email', 'Enter email')}
+            name="email"
+          />""",
+        )],
     )
 
 

@@ -38,6 +38,11 @@ export class OrganizationService {
     return this._organizationRepository.createMaxUser(id, name, saasName, email);
   }
 
+  // REP Social: usado no cadastro por convite (auth.service)
+  conviteJaUsado(id: string) {
+    return this._organizationRepository.conviteJaUsado(id);
+  }
+
   addUserToOrg(
     userId: string,
     id: string,

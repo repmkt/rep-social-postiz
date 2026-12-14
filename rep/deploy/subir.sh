@@ -11,7 +11,7 @@ docker image inspect "rep-social:$REP_SOCIAL_TAG" >/dev/null
 docker compose -f docker-compose.yml --env-file "$PUBLICO" --env-file "$SEGREDOS" up -d
 echo "aguardando o app responder..."
 for _ in $(seq 1 60); do
-  if curl -fsS -o /dev/null http://127.0.0.1:4007/api/auth/can-register; then
+  if curl -s -m 5 http://127.0.0.1:4007/api/auth/can-register | grep -q '"register"'; then
     docker compose -f docker-compose.yml --env-file "$PUBLICO" --env-file "$SEGREDOS" ps --format 'table {{.Name}}\t{{.Status}}'
     echo "REP Social no ar com rep-social:$REP_SOCIAL_TAG"
     exit 0

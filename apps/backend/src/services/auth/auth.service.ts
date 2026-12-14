@@ -71,6 +71,15 @@ export class AuthService {
         if (!convidado && !(await this.canRegister(provider))) {
           throw new Error('Registration is disabled');
         }
+        // convite já aceito não cria conta nova (nem órfã, fora da equipe)
+        if (
+          convidado &&
+          (await this._organizationService.conviteJaUsado(
+            (addToOrg as { id: string }).id
+          ))
+        ) {
+          throw new Error('Este convite já foi usado');
+        }
 
         const create = await this._organizationService.createOrgAndUser(
           body,

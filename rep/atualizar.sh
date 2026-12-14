@@ -3,7 +3,7 @@
 # Uso: rep/atualizar.sh <tag-do-postiz> [n]   (ex.: rep/atualizar.sh v2.27.0 1)
 # Resultado: branch rep-<tag> com a marca aplicada e imagem rep-social:<tag>-rep<n>.
 # Depois de conferir: rep/deploy/subir.sh <tag>-rep<n>, e publique o código
-# (AGPL): git push origin rep-<tag> e torne-a a branch "rep" (git branch -f rep; git push -f origin rep).
+# (AGPL): git push origin rep-<tag> e torne-a a branch "rep" (git branch -f rep; git push --force-with-lease origin rep).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 TAG="${1:?informe a tag do Postiz, ex.: v2.27.0}"

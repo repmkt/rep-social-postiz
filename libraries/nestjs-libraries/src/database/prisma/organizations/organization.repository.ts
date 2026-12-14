@@ -411,6 +411,14 @@ export class OrganizationRepository {
     });
   }
 
+  // REP Social: o convite é marcado em user.inviteId quando aceito (ver addUserToOrg)
+  async conviteJaUsado(id: string) {
+    return !!(await this._user.model.user.findFirst({
+      where: { inviteId: id },
+      select: { id: true },
+    }));
+  }
+
   async addUserToOrg(
     userId: string,
     id: string,
