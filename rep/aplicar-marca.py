@@ -1,0 +1,278 @@
+#!/usr/bin/env python3
+"""Aplica a marca REP Social sobre o código do Postiz.
+
+Idempotente: pode rodar de novo depois de cada atualização do Postiz
+(ver rep/atualizar.sh). Só usa a biblioteca padrão do Python.
+Uso: python3 rep/aplicar-marca.py  (a partir da raiz do repositório)
+"""
+from __future__ import annotations
+
+import json
+import re
+import shutil
+import sys
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+MARCA = RAIZ / "rep" / "marca"
+FRONT = RAIZ / "apps" / "frontend"
+SRC = FRONT / "src"
+PUBLIC = FRONT / "public"
+SHARED = RAIZ / "libraries" / "react-shared-libraries" / "src"
+LOCALES = SHARED / "translation" / "locales"
+
+NOME = "REP Social"
+FONTE_CODIGO = "https://github.com/repmkt/rep-social-postiz"
+
+# Paleta REP (rep-design-system/tokens/rep-tokens.css)
+VERDE = "#4A7A1E"        # verde bisturi: botões e destaques
+VERDE_ESCURO = "#3D6619"  # hover e texto em foco no tema claro
+VERDE_CLARO = "#8CC63F"   # destaque sobre fundo escuro
+VERDE_FUNDO = "#F1F7E9"
+GRAFITE = "#2E2E2E"
+
+CORES = {
+    # roxos do Postiz -> verdes REP
+    "#612bd3": VERDE,
+    "#612ad5": VERDE,
+    "#7236f1": VERDE,
+    "#7950f2": VERDE,
+    "#8155dd": VERDE_CLARO,
+    "#3900b2": VERDE_ESCURO,
+    "#fc69ff": VERDE_CLARO,
+    "#ebe8ff": VERDE_FUNDO,
+    "#2d1b57": GRAFITE,
+    "#d82d7e": VERDE_ESCURO,
+}
+
+alteracoes: list[str] = []
+
+
+def escrever(caminho: Path, novo: str, antigo: str | None = None) -> None:
+    if antigo is None:
+        antigo = caminho.read_text(encoding="utf-8") if caminho.exists() else None
+    if novo != antigo:
+        caminho.write_text(novo, encoding="utf-8")
+        alteracoes.append(str(caminho.relative_to(RAIZ)))
+
+
+def trocar(caminho: Path, pares: list[tuple[str, str]], obrigatorio: bool = True) -> None:
+    texto = caminho.read_text(encoding="utf-8")
+    novo = texto
+    for velho, troca in pares:
+        if velho not in novo and troca not in novo and obrigatorio:
+            sys.exit(f"ERRO: trecho não encontrado em {caminho.relative_to(RAIZ)}: {velho[:80]!r}")
+        novo = novo.replace(velho, troca)
+    escrever(caminho, novo, texto)
+
+
+def arquivos_codigo(*bases: Path):
+    for base in bases:
+        for ext in ("*.tsx", "*.ts", "*.scss", "*.css"):
+            yield from base.rglob(ext)
+
+
+# 1) Assets: logos, ícones e fonte
+def assets() -> None:
+    destino = PUBLIC / "rep"
+    destino.mkdir(exist_ok=True)
+    for nome in ("rep-social-logo.png", "rep-social-logo-branca.png", "rep-social-simbolo.png", "rep-social-icon-512.png"):
+        shutil.copyfile(MARCA / nome, destino / nome)
+    shutil.copyfile(MARCA / "favicon.ico", PUBLIC / "favicon.ico")
+    shutil.copyfile(MARCA / "favicon.png", PUBLIC / "favicon.png")
+    shutil.copyfile(MARCA / "favicon.png", PUBLIC / "postiz-fav.png")
+    shutil.copyfile(MARCA / "apple-icon.png", PUBLIC / "apple-icon.png")
+    fonte = SRC / "fonts" / "outfit"
+    fonte.mkdir(exist_ok=True)
+    shutil.copyfile(MARCA / "Outfit.ttf", fonte / "Outfit.ttf")
+
+
+# 2) Componentes de logo
+LOGO_SIMBOLO = """'use client';
+
+// REP Social: símbolo da REP no lugar do logo do Postiz (rep/aplicar-marca.py)
+export const Logo = () => {
+  return (
+    <img
+      src="/rep/rep-social-simbolo.png"
+      alt="REP Social"
+      width={44}
+      height={35}
+      className="mt-[8px] min-w-[44px] object-contain"
+    />
+  );
+};
+"""
+
+LOGO_TEXTO = """import React from 'react';
+
+// REP Social: logo horizontal (símbolo + SOCIAL) nas versões grafite e branca.
+// tema="auto" segue o tema da página; "escuro" força a versão branca.
+export const LogoTextComponent = ({
+  tema = 'auto',
+}: {
+  tema?: 'auto' | 'escuro' | 'claro';
+}) => {
+  if (tema !== 'auto') {
+    return (
+      <img
+        src={tema === 'escuro' ? '/rep/rep-social-logo-branca.png' : '/rep/rep-social-logo.png'}
+        alt="REP Social"
+        className="h-[36px] w-auto self-start"
+      />
+    );
+  }
+  return (
+    <>
+      <img src="/rep/rep-social-logo.png" alt="REP Social" className="rep-so-claro h-[36px] w-auto self-start" />
+      <img src="/rep/rep-social-logo-branca.png" alt="REP Social" className="rep-so-escuro h-[36px] w-auto self-start" />
+    </>
+  );
+};
+"""
+
+
+def logos() -> None:
+    escrever(SRC / "components" / "new-layout" / "logo.tsx", LOGO_SIMBOLO)
+    escrever(SRC / "components" / "ui" / "logo-text.component.tsx", LOGO_TEXTO)
+    for arq in arquivos_codigo(SRC):
+        texto = arq.read_text(encoding="utf-8")
+        novo = texto.replace("'/postiz.svg'", "'/rep/rep-social-simbolo.png'").replace('"/postiz.svg"', '"/rep/rep-social-simbolo.png"')
+        escrever(arq, novo, texto)
+
+
+# 3) Tela de login com a cara da REP
+def login() -> None:
+    caminho = SRC / "app" / "(app)" / "auth" / "layout.tsx"
+    texto = caminho.read_text(encoding="utf-8")
+    novo = texto.replace("<LogoTextComponent />", '<LogoTextComponent tema="escuro" />')
+    novo = re.sub(
+        r'<div className="text-\[36px\] flex-1 pt-\[88px\] hidden lg:flex flex-col items-center">.*?<TestimonialComponent />\s*</div>',
+        """<div className="flex-1 hidden lg:flex flex-col justify-center px-[64px] gap-[20px]">
+          <div className="text-[44px] leading-[1.15] font-[600] max-w-[620px]">
+            Planejamento e publicação das redes sociais dos clientes da{' '}
+            <span className="text-[#8CC63F]">REP</span>.
+          </div>
+          <div className="text-[18px] text-[#B5B5AE] max-w-[560px]">
+            Calendário, aprovação e agendamento de posts em um só lugar.
+          </div>
+          <div className="text-[12px] text-[#85857E] mt-[24px]">
+            REP Performance Digital · baseado no Postiz (AGPL-3.0) ·{' '}
+            <a className="underline" href="FONTE_CODIGO" target="_blank" rel="noreferrer">
+              código-fonte
+            </a>
+          </div>
+        </div>""".replace("FONTE_CODIGO", FONTE_CODIGO),
+        novo,
+        flags=re.S,
+    )
+    if "REP Performance Digital" not in novo:
+        sys.exit("ERRO: bloco de depoimentos do login não encontrado (o Postiz mudou o layout?)")
+    novo = novo.replace(
+        "import { TestimonialComponent } from '@gitroom/frontend/components/auth/testimonial.component';\n", ""
+    )
+    novo = novo.replace("bg-[#0E0E0E]", "bg-[#1F1F1F]").replace("bg-[#1A1919]", "bg-[#2E2E2E]")
+    escrever(caminho, novo, texto)
+
+
+# 4) Nome nos títulos e textos
+def nome() -> None:
+    padroes = [
+        (re.compile(r"\$\{isGeneralServerSide\(\) \? 'Postiz Calendar' : 'Gitroom Launches'\}"), f"{NOME} · Calendário"),
+        (re.compile(r"\$\{isGeneralServerSide\(\) \? 'Postiz' : 'Gitroom'\}"), NOME),
+        (re.compile(r"isGeneralServerSide\(\) \? 'Postiz' : 'Gitroom'"), f"'{NOME}'"),
+        (re.compile(r"isGeneral \? 'Postiz' : 'Gitroom'"), f"'{NOME}'"),
+        (re.compile(r"'Postiz - Agent'"), f"'{NOME} · Agente'"),
+    ]
+    for arq in arquivos_codigo(SRC):
+        texto = arq.read_text(encoding="utf-8")
+        novo = texto
+        for rx, troca in padroes:
+            novo = rx.sub(troca, novo)
+        escrever(arq, novo, texto)
+    # textos traduzidos: troca só nos valores, linha a linha, sem reformatar o JSON
+    linha_rx = re.compile(r'^(\s*"[^"]+":\s*")(.*)$')
+    for arq in LOCALES.glob("*/translation.json"):
+        texto = arq.read_text(encoding="utf-8")
+        linhas = []
+        for linha in texto.split("\n"):
+            m = linha_rx.match(linha)
+            if m:
+                linha = m.group(1) + re.sub(r"\bPostiz\b", NOME, m.group(2))
+            linhas.append(linha)
+        novo = "\n".join(linhas)
+        json.loads(novo)  # garante que continua válido
+        escrever(arq, novo, texto)
+
+
+# 5) Cores
+def cores() -> None:
+    rx = re.compile("|".join(re.escape(k) for k in CORES), re.I)
+    for arq in arquivos_codigo(SRC, SHARED):
+        texto = arq.read_text(encoding="utf-8")
+        novo = rx.sub(lambda m: CORES[m.group(0).lower()], texto)
+        escrever(arq, novo, texto)
+    # tema claro no papel da REP + utilitários de logo por tema
+    scss = SRC / "app" / "colors.scss"
+    texto = scss.read_text(encoding="utf-8")
+    novo = texto
+    claro = {
+        "--new-bgColor: #f0f2f4;": "--new-bgColor: #F4F2ED;",
+        "--new-bgColorInner: #ffffff;": "--new-bgColorInner: #FCFBF8;",
+        "--new-settings: #eceef1;": "--new-settings: #ECE9E2;",
+        "--new-btn-simple: #eceef1;": "--new-btn-simple: #ECE9E2;",
+        "--new-box-hover: #f4f6f8;": "--new-box-hover: #F1F7E9;",
+        "--new-textColor: 14 14 14;": "--new-textColor: 46 46 46;",
+    }
+    for velho, troca in claro.items():
+        novo = novo.replace(velho, troca)
+    if "rep-so-claro" not in novo:
+        novo += """
+/* REP Social: logo certo para cada tema (rep/aplicar-marca.py) */
+.dark .rep-so-claro,
+.light .rep-so-escuro {
+  display: none;
+}
+"""
+    escrever(scss, novo, texto)
+
+
+# 6) Tema claro como padrão, fonte Outfit e português como idioma padrão
+def padroes() -> None:
+    for arq in arquivos_codigo(SRC, SHARED):
+        texto = arq.read_text(encoding="utf-8")
+        novo = texto.replace("useCookie('mode', 'dark')", "useCookie('mode', 'light')")
+        novo = novo.replace("'dark text-primary !bg-primary'", "'light text-primary !bg-primary'")
+        escrever(arq, novo, texto)
+    fonte = SRC / "fonts" / "plus-jakarta-sans" / "plus.jakarta.sans.font.ts"
+    escrever(
+        fonte,
+        """import localFont from 'next/font/local';
+
+// REP Social: Outfit (fonte oficial da REP) no lugar da Plus Jakarta Sans.
+// O nome da variável fica igual para não mexer nos imports do Postiz.
+export const jakartaSans = localFont({
+  src: [{ path: '../outfit/Outfit.ttf', weight: '100 900', style: 'normal' }],
+});
+""",
+    )
+    i18n = SHARED / "translation" / "i18n.config.ts"
+    texto = i18n.read_text(encoding="utf-8")
+    if "export const fallbackLng = 'pt';" not in texto:
+        trocar(i18n, [("export const fallbackLng = 'en';", "export const fallbackLng = 'pt';"), ("  'pt',\n", "  'en',\n")])
+
+
+def main() -> None:
+    if not (FRONT / "src").is_dir():
+        sys.exit("ERRO: rode a partir de um checkout do Postiz (apps/frontend/src não encontrado)")
+    assets()
+    logos()
+    login()
+    nome()
+    cores()
+    padroes()
+    print(f"Marca REP Social aplicada: {len(set(alteracoes))} arquivos alterados.")
+
+
+if __name__ == "__main__":
+    main()

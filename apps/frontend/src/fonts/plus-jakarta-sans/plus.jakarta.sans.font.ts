@@ -1,12 +1,7 @@
 import localFont from 'next/font/local';
 
+// REP Social: Outfit (fonte oficial da REP) no lugar da Plus Jakarta Sans.
+// O nome da variável fica igual para não mexer nos imports do Postiz.
 export const jakartaSans = localFont({
-  src: [
-    { path: './PlusJakartaSans.woff2', weight: '500 700', style: 'normal' },
-    {
-      path: './PlusJakartaSans-Italic.woff2',
-      weight: '500 700',
-      style: 'italic',
-    },
-  ],
+  src: [{ path: '../outfit/Outfit.ttf', weight: '100 900', style: 'normal' }],
 });

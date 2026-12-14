@@ -1,0 +1,156 @@
+# REP Social · Postiz com a marca da REP, rodando na VPS da REP
+# Subir:  rep/deploy/subir.sh   (lê os segredos de ~/.rep-server/rep-social.env)
+# Baseado no docker-compose.yaml oficial do Postiz, sem spotlight, temporal-ui
+# e admin-tools, e sem nenhuma porta aberta além de 127.0.0.1:4007 (o nginx da
+# VPS publica o endereço com HTTPS).
+name: rep-social
+
+services:
+  postiz:
+    image: rep-social:${REP_SOCIAL_TAG:?defina REP_SOCIAL_TAG}
+    container_name: rep-social
+    restart: always
+    environment:
+      MAIN_URL: ${REP_SOCIAL_URL:-http://localhost:4007}
+      FRONTEND_URL: ${REP_SOCIAL_URL:-http://localhost:4007}
+      NEXT_PUBLIC_BACKEND_URL: ${REP_SOCIAL_URL:-http://localhost:4007}/api
+      JWT_SECRET: ${JWT_SECRET:?segredo ausente}
+      DATABASE_URL: postgresql://postiz:${POSTGRES_PASSWORD:?segredo ausente}@rep-social-postgres:5432/postiz
+      REDIS_URL: redis://rep-social-redis:6379
+      BACKEND_INTERNAL_URL: http://localhost:3000
+      TEMPORAL_ADDRESS: rep-social-temporal:7233
+      IS_GENERAL: 'true'
+      # cadastro público desligado: a equipe entra por convite
+      DISABLE_REGISTRATION: ${REP_SOCIAL_DISABLE_REGISTRATION:-true}
+      NOT_SECURED: ${REP_SOCIAL_NOT_SECURED:-}
+      STORAGE_PROVIDER: local
+      UPLOAD_DIRECTORY: /uploads
+      NEXT_PUBLIC_UPLOAD_DIRECTORY: /uploads
+      API_LIMIT: 30
+      NX_ADD_PLUGINS: 'false'
+      # redes sociais: preencher em ~/.rep-server/rep-social.env quando os apps estiverem prontos
+      FACEBOOK_APP_ID: ${FACEBOOK_APP_ID:-}
+      FACEBOOK_APP_SECRET: ${FACEBOOK_APP_SECRET:-}
+      INSTAGRAM_APP_ID: ${INSTAGRAM_APP_ID:-}
+      INSTAGRAM_APP_SECRET: ${INSTAGRAM_APP_SECRET:-}
+      LINKEDIN_CLIENT_ID: ${LINKEDIN_CLIENT_ID:-}
+      LINKEDIN_CLIENT_SECRET: ${LINKEDIN_CLIENT_SECRET:-}
+      THREADS_APP_ID: ${THREADS_APP_ID:-}
+      THREADS_APP_SECRET: ${THREADS_APP_SECRET:-}
+      YOUTUBE_CLIENT_ID: ${YOUTUBE_CLIENT_ID:-}
+      YOUTUBE_CLIENT_SECRET: ${YOUTUBE_CLIENT_SECRET:-}
+      TIKTOK_CLIENT_ID: ${TIKTOK_CLIENT_ID:-}
+      TIKTOK_CLIENT_SECRET: ${TIKTOK_CLIENT_SECRET:-}
+      # e-mail de convite (opcional; sem ele o convite sai como link para copiar)
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      EMAIL_FROM_ADDRESS: ${EMAIL_FROM_ADDRESS:-}
+      EMAIL_FROM_NAME: REP Social
+    volumes:
+      - rep-social-config:/config/
+      - rep-social-uploads:/uploads/
+    ports:
+      - '127.0.0.1:4007:5000'
+    networks:
+      - rep-social
+      - rep-social-temporal
+    depends_on:
+      rep-social-postgres:
+        condition: service_healthy
+      rep-social-redis:
+        condition: service_healthy
+
+  rep-social-postgres:
+    image: postgres:17-alpine
+    container_name: rep-social-postgres
+    restart: always
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?segredo ausente}
+      POSTGRES_USER: postiz
+      POSTGRES_DB: postiz
+    volumes:
+      - rep-social-postgres:/var/lib/postgresql/data
+    networks:
+      - rep-social
+    healthcheck:
+      test: pg_isready -U postiz -d postiz
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+  rep-social-redis:
+    image: redis:7.2
+    container_name: rep-social-redis
+    restart: always
+    healthcheck:
+      test: redis-cli ping
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    volumes:
+      - rep-social-redis:/data
+    networks:
+      - rep-social
+
+  rep-social-temporal-es:
+    container_name: rep-social-temporal-es
+    image: elasticsearch:7.17.27
+    restart: always
+    environment:
+      - cluster.routing.allocation.disk.threshold_enabled=true
+      - cluster.routing.allocation.disk.watermark.low=512mb
+      - cluster.routing.allocation.disk.watermark.high=256mb
+      - cluster.routing.allocation.disk.watermark.flood_stage=128mb
+      - discovery.type=single-node
+      - ES_JAVA_OPTS=-Xms256m -Xmx256m
+      - xpack.security.enabled=false
+    networks:
+      - rep-social-temporal
+    volumes:
+      - rep-social-temporal-es:/usr/share/elasticsearch/data
+
+  rep-social-temporal-db:
+    container_name: rep-social-temporal-db
+    image: postgres:16
+    restart: always
+    environment:
+      POSTGRES_PASSWORD: ${TEMPORAL_DB_PASSWORD:?segredo ausente}
+      POSTGRES_USER: temporal
+    networks:
+      - rep-social-temporal
+    volumes:
+      - rep-social-temporal-db:/var/lib/postgresql/data
+
+  rep-social-temporal:
+    container_name: rep-social-temporal
+    image: temporalio/auto-setup:1.28.1
+    restart: always
+    depends_on:
+      - rep-social-temporal-db
+      - rep-social-temporal-es
+    environment:
+      - DB=postgres12
+      - DB_PORT=5432
+      - POSTGRES_USER=temporal
+      - POSTGRES_PWD=${TEMPORAL_DB_PASSWORD:?segredo ausente}
+      - POSTGRES_SEEDS=rep-social-temporal-db
+      - DYNAMIC_CONFIG_FILE_PATH=config/dynamicconfig/development-sql.yaml
+      - ENABLE_ES=true
+      - ES_SEEDS=rep-social-temporal-es
+      - ES_VERSION=v7
+      - TEMPORAL_NAMESPACE=default
+    networks:
+      - rep-social-temporal
+    volumes:
+      - ../../dynamicconfig:/etc/temporal/config/dynamicconfig:ro
+
+volumes:
+  rep-social-config:
+  rep-social-uploads:
+  rep-social-postgres:
+  rep-social-redis:
+  rep-social-temporal-es:
+  rep-social-temporal-db:
+
+networks:
+  rep-social:
+  rep-social-temporal:
