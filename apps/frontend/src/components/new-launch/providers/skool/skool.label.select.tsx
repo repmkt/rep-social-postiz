@@ -50,7 +50,7 @@ export const SkoolLabelSelect: FC<{
   return (
     <Select
       name={name}
-      label="Select Label"
+      label="Selecione o rótulo"
       onChange={onChangeInner}
       value={currentLabel}
     >

@@ -102,7 +102,7 @@ export const PlugPop: FC<{
           ...acc,
           [field.name]: field.validation
             ? string().matches(convertBackRegex(field.validation), {
-                message: 'Invalid value',
+                message: 'Valor inválido',
               })
             : null,
         };
@@ -125,7 +125,7 @@ export const PlugPop: FC<{
         })),
       }),
     });
-    toaster.show('Plug updated', 'success');
+    toaster.show('Divulgação atualizada', 'success');
     closeAll();
   }, []);
 
@@ -214,7 +214,7 @@ export const PlugItem: FC<{
           )}
         </div>
         <div className="flex-1">{plug.description}</div>
-        <Button>{!data ? 'Set Plug' : 'Edit Plug'}</Button>
+        <Button>{!data ? 'Configurar divulgação' : 'Editar divulgação'}</Button>
       </div>
     </div>
   );

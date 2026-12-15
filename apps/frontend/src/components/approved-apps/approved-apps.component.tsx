@@ -33,7 +33,7 @@ export const ApprovedAppsComponent: FC = () => {
         await deleteDialog(
           t(
             'are_you_sure_revoke_access',
-            `Are you sure you want to revoke access for ${app.oauthApp?.name}?`,
+            `Tem certeza de que deseja revogar o acesso de ${app.oauthApp?.name}?`,
             { name: app.oauthApp?.name }
           )
         )

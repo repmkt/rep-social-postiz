@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import colorsys
 import json
+import os
 import re
 import shutil
 import sys
@@ -17,6 +18,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 MARCA = RAIZ / "rep" / "marca"
 FRONT = RAIZ / "apps" / "frontend"
+LIBS = RAIZ / "libraries"
 SRC = FRONT / "src"
 PUBLIC = FRONT / "public"
 SHARED = RAIZ / "libraries" / "react-shared-libraries" / "src"
@@ -447,6 +449,10 @@ def convites() -> None:
         RAIZ / "libraries" / "nestjs-libraries" / "src" / "dtos" / "settings" / "add.team.member.dto.ts",
         [("  @ValidateIf((o) => o.sendEmail)\n", ""), ("  ValidateIf,\n", "")],
     )
+    # marca anterior (até rep3) deixava label="Email"
+    trocar(SRC / "components" / "settings" / "teams.component.tsx",
+           [('            label="Email"\n            placeholder', '            label="E-mail"\n            placeholder')],
+           obrigatorio=False)
     trocar(
         SRC / "components" / "settings" / "teams.component.tsx",
         [(
@@ -459,7 +465,7 @@ def convites() -> None:
           )}""",
             """          {/* REP Social: e-mail sempre obrigatório, o convite só vale para ele */}
           <Input
-            label="Email"
+            label="E-mail"
             placeholder={t('enter_email', 'Enter email')}
             name="email"
           />""",
@@ -553,6 +559,119 @@ def dockerignore() -> None:
         escrever(arq, texto.rstrip("\n") + "\n# REP Social: foto licenciada, entra só por volume\nrep/deploy/privado/\n", texto)
 
 
+# 15) Tudo em português do Brasil (pedido do Aloisio em 15/12/2026):
+#     chaves que faltavam no pt (rep/traducao/chaves-pt-br.json) e textos escritos
+#     direto no código (rep/traducao/trechos-pt-br.json, gerado sobre a árvore já
+#     com a marca; cada trecho inclui o atributo ou a propriedade para não tocar em valores)
+def traducao() -> None:
+    pasta = RAIZ / "rep" / "traducao"
+    arq = LOCALES / "pt" / "translation.json"
+    texto = arq.read_text(encoding="utf-8")
+    dados = json.loads(texto)
+    dados.update(json.loads((pasta / "chaves-pt-br.json").read_text(encoding="utf-8")))
+    escrever(arq, json.dumps(dados, ensure_ascii=False, indent=2) + "\n", texto)
+    faltou = []
+    por_arquivo: dict[str, list[dict]] = {}
+    for item in json.loads((pasta / "trechos-pt-br.json").read_text(encoding="utf-8")):
+        por_arquivo.setdefault(item["arq"], []).append(item)
+    for rel, itens in por_arquivo.items():
+        caminho = RAIZ / rel
+        if not caminho.is_file():
+            faltou.append(rel)
+            continue
+        antigo = caminho.read_text(encoding="utf-8")
+        novo = antigo
+        for item in itens:
+            if item["de"] in novo:
+                novo = novo.replace(item["de"], item["para"])
+            elif item["para"] not in novo:
+                faltou.append(f"{rel}: {item['de'][:60]!r}")
+        escrever(caminho, novo, antigo)
+    if faltou:
+        # o Postiz mudou esses textos: o resto segue traduzido; rode o extrator de novo
+        print(f"AVISO: {len(faltou)} trechos de tradução não encontrados:", *faltou[:15], sep="\n  ")
+
+
+# 16) E-mails e avisos do servidor em português (pedido do Aloisio em 15/12/2026):
+#     ativação, senha, convite, papel na equipe, avisos de publicação e rodapé do e-mail.
+def traducao_servidor() -> None:
+    auth = RAIZ / "apps/backend/src/services/auth/auth.service.ts"
+    trocar(auth, [
+        ("'Activate your account',\n          `Click <a href=\"${process.env.FRONTEND_URL}/auth/activate/${obj.jwt}\">here</a> to activate your account`",
+         "'Ative sua conta no REP Social',\n          `<a href=\"${process.env.FRONTEND_URL}/auth/activate/${obj.jwt}\">Clique aqui</a> para ativar sua conta.`"),
+        ("'Activate your account',\n      `Click <a href=\"${process.env.FRONTEND_URL}/auth/activate/${jwt}\">here</a> to activate your account`",
+         "'Ative sua conta no REP Social',\n      `<a href=\"${process.env.FRONTEND_URL}/auth/activate/${jwt}\">Clique aqui</a> para ativar sua conta.`"),
+        ("'Reset your password',\n      `You have requested to reset your password. <br />Click <a href=\"${process.env.FRONTEND_URL}/auth/forgot/${resetValues}\">here</a> to reset your password<br />The link will expire in 20 minutes`",
+         "'Redefina sua senha do REP Social',\n      `Recebemos um pedido para redefinir sua senha.<br /><a href=\"${process.env.FRONTEND_URL}/auth/forgot/${resetValues}\">Clique aqui</a> para criar uma nova senha.<br />O link vale por 20 minutos.`"),
+    ])
+    org = LIBS / "nestjs-libraries/src/database/prisma/organizations/organization.service.ts"
+    trocar(org, [
+        ("`${user.name || user.email} invited you to join \"${org.name}\"`",
+         "`${user.name || user.email} convidou você para a equipe \"${org.name}\" no REP Social`"),
+        ("`${inviter} has invited you to join the \"${org.name}\" team.<br /><a href=\"${url}\">Accept the invitation</a> to get started.<br />The link will expire in 2 days.`",
+         "`${inviter} convidou você para a equipe \"${org.name}\" no REP Social.<br /><a href=\"${url}\">Aceite o convite</a> para começar.<br />O link vale por 2 dias.`"),
+        ("'Your role has been changed',\n        `Your role in the organization \"${org.name}\" has been changed to ${\n          role === 'ADMIN' ? 'Admin' : 'User'\n        }.`",
+         "'Seu papel na equipe mudou',\n        `Seu papel na equipe \"${org.name}\" agora é ${\n          role === 'ADMIN' ? 'Administrador' : 'Usuário'\n        }.`"),
+    ])
+    usuarios = LIBS / "nestjs-libraries/src/database/prisma/users/users.service.ts"
+    trocar(usuarios, [
+        ("'Your Postiz login was changed',\n              `An administrator changed the login for your Postiz account. ` +\n                `You can now sign in using ${account.email}. ` +\n                `Your subscription and plan were not changed by this switch — ` +\n                `if you intended to cancel a subscription, please do that ` +\n                `separately from your billing settings.`",
+         "'Seu acesso ao REP Social mudou',\n              `Um administrador alterou o acesso da sua conta no REP Social. ` +\n                `Agora você entra com ${account.email}. ` +\n                `Sua assinatura e seu plano não mudaram com essa troca; ` +\n                `se a ideia era cancelar uma assinatura, faça isso ` +\n                `separadamente nas configurações de cobrança.`"),
+    ])
+    envio = LIBS / "nestjs-libraries/src/services/email.service.ts"
+    trocar(envio, [
+        ("You can change your notification preferences in your <a href=\"${settingsUrl}\">account settings.</a>",
+         "Você pode mudar as preferências de notificação nas <a href=\"${settingsUrl}\">configurações da conta</a>."),
+    ])
+    canais = LIBS / "nestjs-libraries/src/database/prisma/integrations/integration.service.ts"
+    trocar(canais, [
+        ("`Could not refresh your ${integration.providerIdentifier} channel`,\n      `Could not refresh your ${integration.providerIdentifier} channel ${err}. Please go back to the system and connect it again ${process.env.FRONTEND_URL}/launches`",
+         "`Não foi possível renovar o acesso ao canal ${integration.providerIdentifier}`,\n      `Não foi possível renovar o acesso ao canal ${integration.providerIdentifier} ${err}. Entre no REP Social e conecte o canal de novo: ${process.env.FRONTEND_URL}/launches`"),
+    ])
+    automacao = LIBS / "nestjs-libraries/src/database/prisma/automations/automation.service.ts"
+    trocar(automacao, [
+        ("`An automation failed on ${plain(storableText(name, 200))}`,\n      `An automation failed on ${plain(storableText(name, 200))}: ${plain(",
+         "`Uma automação falhou em ${plain(storableText(name, 200))}`,\n      `Uma automação falhou em ${plain(storableText(name, 200))}: ${plain("),
+    ])
+    # Os workflows do Temporal não podem mudar (regra do Postiz): os avisos que eles
+    # geram em inglês são traduzidos na entrada do NotificationService, e o assunto
+    # do resumo de notificações no envio do e-mail.
+    trocar(envio, [
+        ("    if (to.indexOf('@') === -1) {\n      return;\n    }\n\n    if (!process.env.EMAIL_FROM_ADDRESS || !process.env.EMAIL_FROM_NAME) {\n      console.log(\n        'Email sender information not found in environment variables'\n      );\n      return;\n    }\n\n    const settingsUrl",
+         "    if (to.indexOf('@') === -1) {\n      return;\n    }\n\n    if (!process.env.EMAIL_FROM_ADDRESS || !process.env.EMAIL_FROM_NAME) {\n      console.log(\n        'Email sender information not found in environment variables'\n      );\n      return;\n    }\n\n    // REP Social: assunto do resumo de notificações (vem do workflow em inglês)\n    subject = subject.replace('[Postiz] Your latest notifications', '[REP Social] Suas últimas notificações');\n\n    const settingsUrl"),
+    ])
+    avisos = LIBS / "nestjs-libraries/src/database/prisma/notifications/notification.service.ts"
+    trocar(avisos, [
+        ("    type: NotificationType = 'success'\n  ) {\n    await this._notificationRepository.createNotification(orgId, message);",
+         "    type: NotificationType = 'success'\n  ) {\n    subject = this.emPortugues(subject);\n    message = this.emPortugues(message);\n    await this._notificationRepository.createNotification(orgId, message);"),
+        ("  async sendEmailsToOrg(",
+         """  // REP Social: avisos gerados em inglês pelos workflows de publicação
+  private emPortugues(texto: string) {
+    const avisos: [RegExp, string][] = [
+      [/^We couldn't post to (.+?) for (.+?) because you need to reconnect it\\. Please enable it and try again\\.$/s, 'Não foi possível publicar no $1 de $2 porque o canal precisa ser reconectado. Reconecte o canal e tente de novo.'],
+      [/^We couldn't post to (.+?) for (.+?) because it's disabled\\. Please enable it and try again\\.$/s, 'Não foi possível publicar no $1 de $2 porque o canal está desativado. Ative o canal e tente de novo.'],
+      [/^We couldn't post to (.+?) for (.+)$/s, 'Não foi possível publicar no $1 de $2'],
+      [/^We couldn't confirm your post on (.+)$/s, 'Não foi possível confirmar seu post no $1'],
+      [/^Your post was sent to (.+?), but we couldn't confirm it was published\\. Please check your (.+?) account before posting again to avoid duplicates\\.$/s, 'Seu post foi enviado ao $1, mas não conseguimos confirmar a publicação. Confira a conta $2 antes de publicar de novo, para evitar post duplicado.'],
+      [/^Error posting comments on (.+?) for (.+)$/s, 'Erro ao publicar os comentários no $1 de $2'],
+      [/^Error posting on (.+?) for (.+)$/s, 'Erro ao publicar no $1 de $2'],
+      [/^An error occurred while posting comments on ([^:]+)/, 'Ocorreu um erro ao publicar os comentários no $1'],
+      [/^An error occurred while posting on ([^:]+)/, 'Ocorreu um erro ao publicar no $1'],
+      [/^Your post has been published on (.+?) at (.+)$/s, 'Seu post foi publicado no $1: $2'],
+      [/^Your post has been published on (.+)$/s, 'Seu post foi publicado no $1'],
+    ];
+    for (const [padrao, traducao] of avisos) {
+      if (padrao.test(texto)) {
+        return texto.replace(padrao, traducao);
+      }
+    }
+    return texto;
+  }
+
+  async sendEmailsToOrg("""),
+    ])
+
+
 def main() -> None:
     if not (FRONT / "src").is_dir():
         sys.exit("ERRO: rode a partir de um checkout do Postiz (apps/frontend/src não encontrado)")
@@ -567,6 +686,9 @@ def main() -> None:
     login_sem_rotulos()
     dockerignore()
     versao_com_fonte()
+    if not os.environ.get("REP_SEM_TRADUCAO"):  # usado só para gerar rep/traducao/trechos-pt-br.json
+        traducao()
+        traducao_servidor()
     print(f"Marca REP Social aplicada: {len(set(alteracoes))} arquivos alterados.")
 
 

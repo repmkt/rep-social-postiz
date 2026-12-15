@@ -174,7 +174,7 @@ const Plug: FC<{
           >
             <div>{plug.description}</div>
             <Select
-              label="Delay"
+              label="Atraso"
               hideErrors={true}
               {...register(`plug--${plug.identifier}--delay`)}
             >

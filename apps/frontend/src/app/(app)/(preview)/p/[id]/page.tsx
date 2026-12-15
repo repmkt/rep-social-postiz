@@ -19,7 +19,7 @@ import { CreationMethodBadge } from '@gitroom/frontend/components/launches/creat
 
 dayjs.extend(utc);
 export const metadata: Metadata = {
-  title: `REP Social Preview`,
+  title: `REP Social · Prévia`,
   description: '',
 };
 export default async function Auth(

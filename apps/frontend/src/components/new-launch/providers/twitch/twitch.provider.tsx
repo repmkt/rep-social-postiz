@@ -12,34 +12,34 @@ import { useWatch } from 'react-hook-form';
 
 const messageTypes = [
   {
-    label: 'Chat Message',
+    label: 'Mensagem no chat',
     value: 'message',
   },
   {
-    label: 'Announcement',
+    label: 'Anúncio',
     value: 'announcement',
   },
 ];
 
 const announcementColors = [
   {
-    label: 'Primary (Default)',
+    label: 'Principal (padrão)',
     value: 'primary',
   },
   {
-    label: 'Blue',
+    label: 'Azul',
     value: 'blue',
   },
   {
-    label: 'Green',
+    label: 'Verde',
     value: 'green',
   },
   {
-    label: 'Orange',
+    label: 'Laranja',
     value: 'orange',
   },
   {
-    label: 'Purple',
+    label: 'Roxo',
     value: 'purple',
   },
 ];
@@ -54,7 +54,7 @@ const TwitchSettings: FC = () => {
   return (
     <div className="flex flex-col">
       <Select
-        label="Message Type"
+        label="Tipo de mensagem"
         {...register('messageType', {
           value: 'message',
         })}
@@ -67,7 +67,7 @@ const TwitchSettings: FC = () => {
       </Select>
       {messageType === 'announcement' && (
         <Select
-          label="Announcement Color"
+          label="Cor do anúncio"
           {...register('announcementColor', {
             value: 'primary',
           })}

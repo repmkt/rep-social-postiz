@@ -21,16 +21,16 @@ const HashnodeSettings: FC = () => {
   const { date } = useIntegration();
   return (
     <>
-      <Input label="Title" {...form.register('title')} />
-      <Input label="Subtitle" {...form.register('subtitle')} />
+      <Input label="Título" {...form.register('title')} />
+      <Input label="Subtítulo" {...form.register('subtitle')} />
       <Canonical
         date={date}
-        label="Canonical Link"
+        label="Link canônico"
         {...form.register('canonical')}
       />
       <MediaComponent
-        label="Cover picture"
-        description="Add a cover picture"
+        label="Imagem de capa"
+        description="Adicione uma imagem de capa"
         {...form.register('main_image')}
       />
       <div className="mt-[20px]">

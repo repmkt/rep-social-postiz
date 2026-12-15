@@ -28,11 +28,11 @@ export const LinkedinContinue = withContinueProvider<
   emptyStateMessages: [
     {
       key: 'we_couldn_t_find_any_business_connected_to_your_linkedin_page',
-      text: "We couldn't find any business connected to your LinkedIn Page.",
+      text: "Não encontramos nenhuma empresa ligada à sua página do LinkedIn.",
     },
     {
       key: 'please_close_this_dialog_create_a_new_page_and_add_a_new_channel_again',
-      text: 'Please close this dialog, create a new page, and add a new channel again.',
+      text: 'Feche esta janela, crie uma página nova e adicione o canal de novo.',
     },
   ],
   multiple: true,

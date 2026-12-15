@@ -122,7 +122,7 @@ export const Plugs = () => {
                 onClick={() => {
                   if (integration.refreshNeeded) {
                     toaster.show(
-                      'Please refresh the integration from the calendar',
+                      'Atualize a integração pelo calendário',
                       'warning'
                     );
                     return;

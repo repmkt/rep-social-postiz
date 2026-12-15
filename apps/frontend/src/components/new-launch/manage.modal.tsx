@@ -1327,7 +1327,7 @@ export const ManageModal: FC<AddEditModalProps> = (props) => {
                 }
                 onClick={schedule('draft')}
               >
-                Save Set
+                Salvar conjunto
               </button>
             )}
             {!addEditSets && (

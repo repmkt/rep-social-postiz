@@ -13,7 +13,7 @@ const DribbbleSettings: FC = () => {
   const { register, control } = useSettings();
   return (
     <div className="flex flex-col">
-      <Input label={'Title'} {...register('title')} />
+      <Input label={'Título'} {...register('title')} />
       <DribbbleTeams {...register('team')} />
     </div>
   );

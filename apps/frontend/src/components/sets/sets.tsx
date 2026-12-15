@@ -35,13 +35,13 @@ const SaveSetModal: FC<{
     <form onSubmit={handleSubmit} className="flex flex-col gap-4">
       <div>
         <Input
-          label="Set Name"
+          label="Nome do conjunto"
           translationKey="label_set_name"
           name="setName"
           value={name}
           disableForm={true}
           onChange={(e) => setName(e.target.value)}
-          placeholder="Enter a name for this set"
+          placeholder="Digite um nome para este conjunto"
           autoFocus
         />
       </div>
@@ -111,7 +111,7 @@ export const Sets: FC = () => {
             {...(params?.id ? { set: JSON.parse(params.content) } : {})}
             addEditSets={(data) => {
               modal.openModal({
-                title: 'Save as Set',
+                title: 'Salvar como conjunto',
                 children: (
                   <SaveSetModal
                     initialValue={params?.name || ''}
@@ -128,9 +128,9 @@ export const Sets: FC = () => {
                         });
                         modal.closeAll();
                         mutate();
-                        toaster.show('Set saved successfully', 'success');
+                        toaster.show('Conjunto salvo com sucesso', 'success');
                       } catch (error) {
-                        toaster.show('Failed to save set', 'warning');
+                        toaster.show('Não foi possível salvar o conjunto', 'warning');
                       }
                     }}
                     onCancel={() => modal.closeAll()}
@@ -157,7 +157,7 @@ export const Sets: FC = () => {
           method: 'DELETE',
         });
         mutate();
-        toaster.show('Set deleted successfully', 'success');
+        toaster.show('Conjunto excluído com sucesso', 'success');
       }
     },
     []
@@ -167,9 +167,9 @@ export const Sets: FC = () => {
 
   return (
     <div className="flex flex-col">
-      <h3 className="text-[20px]">Sets ({data?.length || 0})</h3>
+      <h3 className="text-[20px]">Conjuntos ({data?.length || 0})</h3>
       <div className="text-customColor18 mt-[4px]">
-        Manage your content sets for easy reuse across posts.
+        Gerencie seus conjuntos de conteúdo para reaproveitar nos posts.
       </div>
       <div className="my-[16px] mt-[16px] bg-sixth border-fifth items-center border rounded-[4px] p-[24px] flex gap-[24px]">
         <div className="flex flex-col w-full">
@@ -202,7 +202,7 @@ export const Sets: FC = () => {
               onClick={addSet()}
               className={clsx((data?.length || 0) > 0 && 'my-[16px]')}
             >
-              Add a set
+              Adicionar um conjunto
             </Button>
           </div>
         </div>

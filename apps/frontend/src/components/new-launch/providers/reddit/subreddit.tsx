@@ -204,7 +204,7 @@ export const Subreddit: FC<{
             error={errors?.title?.message}
             value={value.title}
             disableForm={true}
-            label="Title"
+            label="Título"
             name="title"
             onChange={setTitle}
           />
@@ -240,7 +240,7 @@ export const Subreddit: FC<{
           <Input
             placeholder="/r/selfhosted"
             name="search"
-            label="Search Subreddit"
+            label="Buscar subreddit"
             readOnly={loading}
             value={searchValue}
             error={errors?.message}

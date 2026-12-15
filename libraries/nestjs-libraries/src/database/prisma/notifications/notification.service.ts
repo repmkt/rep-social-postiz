@@ -46,6 +46,8 @@ export class NotificationService {
     digest = false,
     type: NotificationType = 'success'
   ) {
+    subject = this.emPortugues(subject);
+    message = this.emPortugues(message);
     await this._notificationRepository.createNotification(orgId, message);
     if (!sendEmail) {
       return;
@@ -84,6 +86,29 @@ export class NotificationService {
     }
 
     await this.sendEmailsToOrg(orgId, subject, message, type);
+  }
+
+  // REP Social: avisos gerados em inglês pelos workflows de publicação
+  private emPortugues(texto: string) {
+    const avisos: [RegExp, string][] = [
+      [/^We couldn't post to (.+?) for (.+?) because you need to reconnect it\. Please enable it and try again\.$/s, 'Não foi possível publicar no $1 de $2 porque o canal precisa ser reconectado. Reconecte o canal e tente de novo.'],
+      [/^We couldn't post to (.+?) for (.+?) because it's disabled\. Please enable it and try again\.$/s, 'Não foi possível publicar no $1 de $2 porque o canal está desativado. Ative o canal e tente de novo.'],
+      [/^We couldn't post to (.+?) for (.+)$/s, 'Não foi possível publicar no $1 de $2'],
+      [/^We couldn't confirm your post on (.+)$/s, 'Não foi possível confirmar seu post no $1'],
+      [/^Your post was sent to (.+?), but we couldn't confirm it was published\. Please check your (.+?) account before posting again to avoid duplicates\.$/s, 'Seu post foi enviado ao $1, mas não conseguimos confirmar a publicação. Confira a conta $2 antes de publicar de novo, para evitar post duplicado.'],
+      [/^Error posting comments on (.+?) for (.+)$/s, 'Erro ao publicar os comentários no $1 de $2'],
+      [/^Error posting on (.+?) for (.+)$/s, 'Erro ao publicar no $1 de $2'],
+      [/^An error occurred while posting comments on ([^:]+)/, 'Ocorreu um erro ao publicar os comentários no $1'],
+      [/^An error occurred while posting on ([^:]+)/, 'Ocorreu um erro ao publicar no $1'],
+      [/^Your post has been published on (.+?) at (.+)$/s, 'Seu post foi publicado no $1: $2'],
+      [/^Your post has been published on (.+)$/s, 'Seu post foi publicado no $1'],
+    ];
+    for (const [padrao, traducao] of avisos) {
+      if (padrao.test(texto)) {
+        return texto.replace(padrao, traducao);
+      }
+    }
+    return texto;
   }
 
   async sendEmailsToOrg(

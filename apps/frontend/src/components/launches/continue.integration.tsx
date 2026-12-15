@@ -411,7 +411,7 @@ export const ContinueIntegration: FC<{
             {successState.message ||
               t(
                 'channel_connected_description',
-                `Your ${providerDisplayName} channel has been successfully connected. You can close this window now.`
+                `Seu canal do ${providerDisplayName} foi conectado com sucesso. Você já pode fechar esta janela.`
               )}
           </div>
         </div>
@@ -490,7 +490,7 @@ export const ContinueIntegration: FC<{
                     )
                   : t(
                       'select_the_page_or_account',
-                      `Select the ${providerDisplayName} page or account you want to connect.`
+                      `Selecione a página ou conta do ${providerDisplayName} que você quer conectar.`
                     )}
               </p>
             </div>

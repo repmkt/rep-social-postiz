@@ -17,27 +17,27 @@ const WordpressSettings: FC = () => {
   const form = useSettings();
   return (
     <>
-      <Input label="Title" {...form.register('title')} />
+      <Input label="Título" {...form.register('title')} />
       <WordpressPostType {...form.register('type')} />
-      <Select label="Status" {...form.register('status', { value: 'publish' })}>
-        <option value="publish">Publish</option>
-        <option value="draft">Draft</option>
+      <Select label="Situação" {...form.register('status', { value: 'publish' })}>
+        <option value="publish">Publicar</option>
+        <option value="draft">Rascunho</option>
         <option value="pending">Pending</option>
-        <option value="private">Private</option>
+        <option value="private">Privado</option>
       </Select>
       <WordpressTerms
-        label="Categories"
+        label="Categorias"
         func="categoriesList"
         {...form.register('categories')}
       />
       <WordpressTerms
-        label="WordPress Tags"
+        label="Tags do WordPress"
         func="tagsList"
         {...form.register('tags')}
       />
       <MediaComponent
-        label="Cover picture"
-        description="Add a cover picture"
+        label="Imagem de capa"
+        description="Adicione uma imagem de capa"
         {...form.register('main_image')}
       />
     </>

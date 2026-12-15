@@ -5,7 +5,7 @@ import { isGeneralServerSide } from '@gitroom/helpers/utils/is.general.server.si
 import { automationsEnabled } from '@gitroom/helpers/utils/automations.enabled';
 import { redirect } from 'next/navigation';
 export const metadata: Metadata = {
-  title: `REP Social Automations`,
+  title: `REP Social · Automações`,
   description: '',
 };
 export default async function Index() {

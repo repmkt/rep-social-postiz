@@ -31,15 +31,15 @@ export const GmbContinue = withContinueProvider<GmbItem, GmbSelection>({
   emptyStateMessages: [
     {
       key: 'gmb_no_locations_found',
-      text: "We couldn't find any business locations connected to your account.",
+      text: "Não encontramos nenhum local de empresa ligado à sua conta.",
     },
     {
       key: 'gmb_ensure_business_verified',
-      text: 'Please ensure your business is verified on Google My Business.',
+      text: 'Confira se sua empresa está verificada no Perfil da Empresa no Google.',
     },
     {
       key: 'gmb_try_again',
-      text: 'Please close this dialog, delete the integration and try again.',
+      text: 'Feche esta janela, exclua a integração e tente de novo.',
     },
   ],
   multiple: true,

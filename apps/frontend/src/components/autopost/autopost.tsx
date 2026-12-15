@@ -291,7 +291,7 @@ export const AddOrEditWebhook: FC<{
         <div className="relative flex gap-[20px] flex-col flex-1 rounded-[4px] border border-customColor6 pt-0">
           <div>
             <Input
-              label="Title"
+              label="Título"
               translationKey="label_title"
               {...form.register('title')}
             />
@@ -301,7 +301,7 @@ export const AddOrEditWebhook: FC<{
               {...form.register('url')}
             />
             <Select
-              label="Should we sync the current last post?"
+              label="Sincronizar o último post atual?"
               translationKey="label_should_sync_last_post"
               {...form.register('syncLast', {
                 setValueAs: (value) => {
@@ -316,7 +316,7 @@ export const AddOrEditWebhook: FC<{
               ))}
             </Select>
             <Select
-              label="Autogenerate content"
+              label="Gerar conteúdo automaticamente"
               translationKey="label_autogenerate_content"
               {...form.register('generateContent', {
                 setValueAs: (value) => value === 'true' || value === true,
@@ -351,7 +351,7 @@ export const AddOrEditWebhook: FC<{
               </>
             )}
             <Select
-              label="Generate Picture?"
+              label="Gerar imagem?"
               translationKey="label_generate_picture"
               {...form.register('addPicture', {
                 setValueAs: (value) => value === 'true' || value === true,
@@ -366,7 +366,7 @@ export const AddOrEditWebhook: FC<{
             <Select
               value={allIntegrations.value}
               name="integrations"
-              label="Integrations"
+              label="Integrações"
               translationKey="label_integrations"
               disableForm={true}
               onChange={changeIntegration}

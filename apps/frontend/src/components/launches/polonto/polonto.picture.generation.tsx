@@ -106,7 +106,7 @@ const GenerateTab = observer(({ store }: any) => {
           marginBottom: '40px',
         }}
       >
-        {data?.credits <= 0 ? 'Click to purchase more credits' : 'Generate'}
+        {data?.credits <= 0 ? 'Click to purchase more credits' : 'Gerar'}
       </Button>
       {image && (
         <ImagesGrid

@@ -117,7 +117,7 @@ export const ThirdPartyPopup: FC<{
                 {p.description}
               </div>
               <div className="w-full flex">
-                <Button className="w-full">Use</Button>
+                <Button className="w-full">Usar</Button>
               </div>
             </div>
           ))}
@@ -130,7 +130,7 @@ export const ThirdPartyPopup: FC<{
               className="cursor-pointer float-left"
               onClick={() => setThirdParty(null)}
             >
-              {'<'} Back
+              {'<'} Voltar
             </div>
           </div>
           <ThirdPartyContext.Provider

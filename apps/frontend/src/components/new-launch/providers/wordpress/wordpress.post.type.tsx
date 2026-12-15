@@ -42,7 +42,7 @@ export const WordpressPostType: FC<{
   return (
     <Select
       name={name}
-      label="Select type"
+      label="Selecione o tipo"
       onChange={onChangeInner}
       value={currentMedia}
     >

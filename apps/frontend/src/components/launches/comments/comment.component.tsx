@@ -40,8 +40,8 @@ export const CommentBox: FC<{
     >
       <div className={clsx(type === 'input' && 'flex-1')}>
         <Component
-          label={type === 'textarea' ? 'Add comment' : ''}
-          placeholder={type === 'input' ? 'Add comment' : ''}
+          label={type === 'textarea' ? 'Adicionar comentário' : ''}
+          placeholder={type === 'input' ? 'Adicionar comentário' : ''}
           name="comment"
           disableForm={true}
           value={newComment}
@@ -53,7 +53,7 @@ export const CommentBox: FC<{
         onClick={changeIt}
         className={clsx(type === 'input' && 'mb-[27px]')}
       >
-        {value ? 'Update' : 'Add comment'}
+        {value ? 'Atualizar' : 'Adicionar comentário'}
       </Button>
     </div>
   );
@@ -86,8 +86,8 @@ export const EditableCommentComponent: FC<{
   const deleteCommentFunction = useCallback(async () => {
     if (
       await deleteDialog(
-        'Are you sure you want to delete this comment?',
-        'Yes, Delete'
+        'Tem certeza de que deseja excluir este comentário?',
+        'Sim, excluir'
       )
     ) {
       onDelete();

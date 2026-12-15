@@ -45,7 +45,7 @@ export const DribbbleTeams: FC<{
   return (
     <Select
       name={name}
-      label="Select a team"
+      label="Selecione uma equipe"
       onChange={onChangeInner}
       value={currentMedia}
     >

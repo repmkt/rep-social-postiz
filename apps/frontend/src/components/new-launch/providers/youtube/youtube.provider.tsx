@@ -18,26 +18,26 @@ import { useIntegration } from '@gitroom/frontend/components/launches/helpers/us
 import { stripHtmlValidation } from '@gitroom/helpers/utils/strip.html.validation';
 const type = [
   {
-    label: 'Public',
+    label: 'Público',
     value: 'public',
   },
   {
-    label: 'Private',
+    label: 'Privado',
     value: 'private',
   },
   {
-    label: 'Unlisted',
+    label: 'Não listado',
     value: 'unlisted',
   },
 ];
 
 const madeForKids = [
   {
-    label: 'No',
+    label: 'Não',
     value: 'no',
   },
   {
-    label: 'Yes',
+    label: 'Sim',
     value: 'yes',
   },
 ];
@@ -62,7 +62,7 @@ const YoutubeSettings: FC = () => {
   }, [value]);
   return (
     <div className="flex flex-col">
-      <Input label="Title" {...register('title')} maxLength={100} />
+      <Input label="Título" {...register('title')} maxLength={100} />
       <div className="flex flex-col gap-[6px] mb-[18px]">
         <div className="text-[14px]">
           {t('label_description', 'Description')}
@@ -83,7 +83,7 @@ const YoutubeSettings: FC = () => {
         </div>
       </div>
       <Select
-        label="Privacy Status"
+        label="Privacidade"
         {...register('type', {
           value: 'public',
         })}
@@ -95,7 +95,7 @@ const YoutubeSettings: FC = () => {
         ))}
       </Select>
       <Select
-        label="Made for kids"
+        label="Feito para crianças"
         {...register('selfDeclaredMadeForKids', {
           value: 'no',
         })}

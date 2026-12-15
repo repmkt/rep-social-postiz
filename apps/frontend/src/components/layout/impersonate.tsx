@@ -596,7 +596,7 @@ export const Subscription = () => {
       if (
         await deleteDialog(
           'Are you sure you want to add a user subscription?',
-          'Add'
+          'Adicionar'
         )
       ) {
         await fetch('/billing/add-subscription', {
@@ -786,11 +786,11 @@ const AddTeamMemberModal: FC<{ close: () => void }> = ({ close }) => {
       <form onSubmit={form.handleSubmit(submit)}>
         <div className="flex flex-col gap-[10px] min-w-[400px]">
           <Input
-            label="Email"
+            label="E-mail"
             placeholder={t('enter_email', 'Enter email')}
             name="email"
           />
-          <Select label="Role" name="role">
+          <Select label="Função" name="role">
             <option value="">{t('select_role', 'Select Role')}</option>
             <option value="USER">{t('user', 'User')}</option>
             <option value="ADMIN">{t('admin', 'Admin')}</option>

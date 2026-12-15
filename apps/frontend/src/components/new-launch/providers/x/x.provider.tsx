@@ -15,23 +15,23 @@ import { MediaComponent } from '@gitroom/frontend/components/media/media.compone
 
 const whoCanReply = [
   {
-    label: 'Everyone',
+    label: 'Todos',
     value: 'everyone',
   },
   {
-    label: 'Accounts you follow',
+    label: 'Contas que você segue',
     value: 'following',
   },
   {
-    label: 'Mentioned accounts',
+    label: 'Contas mencionadas',
     value: 'mentionedUsers',
   },
   {
-    label: 'Subscribers',
+    label: 'Inscritos',
     value: 'subscribers',
   },
   {
-    label: 'Verified accounts',
+    label: 'Contas verificadas',
     value: 'verified',
   },
 ];

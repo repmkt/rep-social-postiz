@@ -84,9 +84,9 @@ export const SelectCurrent: FC = () => {
       e.stopPropagation();
       e.preventDefault();
       const open = await modals.open({
-        title: 'Remove Social Account',
+        title: 'Remover conta',
         description:
-          'Are you sure you want to remove this social from scheduling?',
+          'Tem certeza de que deseja tirar esta rede do agendamento?',
       });
 
       if (!open) {

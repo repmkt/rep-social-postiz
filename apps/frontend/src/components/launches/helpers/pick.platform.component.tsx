@@ -97,7 +97,7 @@ export const PickPlatforms: FC<{
         if (
           !props.singleSelect &&
           !(await deleteDialog(
-            'Are you sure you want to remove this platform?'
+            'Tem certeza de que deseja remover esta rede?'
           ))
         ) {
           return;

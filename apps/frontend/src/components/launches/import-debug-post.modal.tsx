@@ -206,7 +206,7 @@ export const ImportDebugPostModal: FC<{ close: () => void }> = ({ close }) => {
               <div className="text-[13px] text-red-400">
                 {t(
                   'no_matching_integrations',
-                  `No ${parsed._debug.providerIdentifier} integrations found. Add one first.`
+                  `Nenhum canal de ${parsed._debug.providerIdentifier} encontrado. Adicione um antes.`
                 )}
               </div>
             ) : (

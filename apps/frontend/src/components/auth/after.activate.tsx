@@ -48,7 +48,7 @@ export const AfterActivate = () => {
         <LoadingComponent />
       ) : (
         <>
-          This user is already activated,
+          Este usuário já está ativado,
           <br />
           <Link href="/auth/login" className="underline">
             {t(

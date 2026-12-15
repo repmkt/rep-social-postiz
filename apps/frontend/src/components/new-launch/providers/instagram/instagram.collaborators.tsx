@@ -32,7 +32,7 @@ const graduationStrategies = [
   },
   {
     value: 'SS_PERFORMANCE',
-    label: 'Auto (based on performance)',
+    label: 'Automático (pelo desempenho)',
   },
 ];
 const InstagramCollaborators: FC<{
@@ -48,7 +48,7 @@ const InstagramCollaborators: FC<{
   return (
     <>
       <Select
-        label="Post Type"
+        label="Tipo de post"
         {...register('post_type', {
           value: 'post',
         })}
@@ -63,7 +63,7 @@ const InstagramCollaborators: FC<{
 
       {postCurrentType !== 'story' && (
         <InstagramCollaboratorsTags
-          label="Collaborators (max 3) - accounts can't be private"
+          label="Colaboradores (máx. 3) - as contas não podem ser privadas"
           {...register('collaborators', {
             value: [],
           })}
@@ -94,7 +94,7 @@ const InstagramCollaborators: FC<{
 
           {isTrialReel && (
             <Select
-              label="Graduation Strategy"
+              label="Estratégia de graduação"
               {...register('graduation_strategy', {
                 value: 'MANUAL',
               })}

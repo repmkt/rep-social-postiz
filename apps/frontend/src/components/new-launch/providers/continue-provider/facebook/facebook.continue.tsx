@@ -24,15 +24,15 @@ export const FacebookContinue = withContinueProvider<FacebookItem, string>({
   emptyStateMessages: [
     {
       key: 'we_couldn_t_find_any_business_connected_to_the_selected_pages',
-      text: "We couldn't find any business connected to the selected pages.",
+      text: "Não encontramos nenhuma empresa ligada às páginas selecionadas.",
     },
     {
       key: 'we_recommend_you_to_connect_all_the_pages_and_all_the_businesses',
-      text: 'We recommend you to connect all the pages and all the businesses.',
+      text: 'Recomendamos conectar todas as páginas e todas as empresas.',
     },
     {
       key: 'please_close_this_dialog_delete_your_integration_and_add_a_new_channel_again',
-      text: 'Please close this dialog, delete your integration and add a new channel again.',
+      text: 'Feche esta janela, exclua a integração e adicione o canal de novo.',
     },
   ],
   getDisabledMessage: (item) =>
@@ -40,11 +40,11 @@ export const FacebookContinue = withContinueProvider<FacebookItem, string>({
       ? {
           caption: {
             key: 'not_selectable_page_not_granted_to_postiz',
-            text: 'Not selectable: page not granted to Postiz',
+            text: 'Indisponível: a página não foi liberada para o REP Social',
           },
           tooltip: {
             key: 'you_did_not_grant_postiz_access_to_this_page',
-            text: 'You did not grant Postiz access to this Page in the Facebook dialog.\nReconnect the channel, click Edit settings on the Facebook screen, choose to opt in to current Pages only, and tick this Page together with your other connected Pages.',
+            text: 'Você não liberou o acesso do REP Social a esta Página na janela do Facebook.\nReconecte o canal, clique em Editar configurações na tela do Facebook, escolha liberar só as Páginas atuais e marque esta Página junto com as outras Páginas já conectadas.',
           },
         }
       : undefined,

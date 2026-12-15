@@ -42,7 +42,7 @@ export const SlackChannelSelect: FC<{
   return (
     <Select
       name={name}
-      label="Select Channel"
+      label="Selecione o canal"
       onChange={onChangeInner}
       value={currentMedia}
     >

@@ -706,7 +706,7 @@ export const MainBillingComponent: FC<{
           if (
             await deleteDialog(
               'We could not charge your credit card, please update your payment method',
-              'Update',
+              'Atualizar',
               'Payment Method Required'
             )
           ) {

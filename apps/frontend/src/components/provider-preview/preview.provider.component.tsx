@@ -205,14 +205,14 @@ export const ProviderPreviewComponent: FC<ProviderPreviewProps> = ({
   );
 
   if (!meta) {
-    return <div>Provider &quot;{provider}&quot; not found</div>;
+    return <div>Rede &quot;{provider}&quot; não encontrada</div>;
   }
 
   const { SettingsComponent } = meta;
   if (!SettingsComponent) {
     return (
       <div className="p-4 text-sm">
-        This provider has no configurable settings.
+        Esta rede não tem configurações ajustáveis.
       </div>
     );
   }

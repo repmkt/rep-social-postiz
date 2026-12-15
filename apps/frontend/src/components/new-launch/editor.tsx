@@ -819,7 +819,7 @@ export const Editor: FC<{
     onDrop: (files, _, event) => {
       if (loading) {
         toaster.show(
-          'Upload current in progress, please wait and then try again.',
+          'Há um envio em andamento. Aguarde e tente de novo.',
           'warning'
         );
         return;

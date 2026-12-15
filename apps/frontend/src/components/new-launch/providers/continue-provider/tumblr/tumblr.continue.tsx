@@ -30,15 +30,15 @@ export const TumblrContinue = withContinueProvider<
   emptyStateMessages: [
     {
       key: 'tumblr_no_blogs_found',
-      text: "We couldn't find any Tumblr blogs connected to your account.",
+      text: "Não encontramos nenhum blog do Tumblr ligado à sua conta.",
     },
     {
       key: 'tumblr_ensure_blog_exists',
-      text: 'Please ensure your Tumblr account has a blog you can post to.',
+      text: 'Confira se sua conta do Tumblr tem um blog em que você possa publicar.',
     },
     {
       key: 'tumblr_try_again',
-      text: 'Please close this dialog, delete the integration and try again.',
+      text: 'Feche esta janela, exclua a integração e tente de novo.',
     },
   ],
   getItemId: (item) => item.id,
@@ -66,10 +66,10 @@ export const TumblrContinue = withContinueProvider<
       )}
       {!!item.followers && (
         <div className="text-xs text-gray-400">
-          {item.followers.toLocaleString()} followers
+          {item.followers.toLocaleString()} seguidores
         </div>
       )}
-      {item.primary && <div className="text-xs text-gray-400">Primary</div>}
+      {item.primary && <div className="text-xs text-gray-400">Principal</div>}
     </>
   ),
 });

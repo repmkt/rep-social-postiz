@@ -74,12 +74,12 @@ export class UsersService {
           this._notificationService
             .sendEmail(
               account.email,
-              'Your Postiz login was changed',
-              `An administrator changed the login for your Postiz account. ` +
-                `You can now sign in using ${account.email}. ` +
-                `Your subscription and plan were not changed by this switch — ` +
-                `if you intended to cancel a subscription, please do that ` +
-                `separately from your billing settings.`
+              'Seu acesso ao REP Social mudou',
+              `Um administrador alterou o acesso da sua conta no REP Social. ` +
+                `Agora você entra com ${account.email}. ` +
+                `Sua assinatura e seu plano não mudaram com essa troca; ` +
+                `se a ideia era cancelar uma assinatura, faça isso ` +
+                `separadamente nas configurações de cobrança.`
             )
             .catch((err) =>
               this._logger.error(`Failed to notify ${account.email}`, err)

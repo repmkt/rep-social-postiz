@@ -89,7 +89,7 @@ const RedditPreview: FC = (props) => {
     },
   });
   if (!settings || !settings.length) {
-    return <>Please add at least one Subreddit from the settings</>;
+    return <>Adicione pelo menos um subreddit nas configurações</>;
   }
   return (
     <div className="flex flex-col gap-[40px] w-full">

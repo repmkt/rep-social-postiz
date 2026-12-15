@@ -993,8 +993,8 @@ export class AutomationService {
 
     await this._notificationService.inAppNotification(
       orgId,
-      `An automation failed on ${plain(storableText(name, 200))}`,
-      `An automation failed on ${plain(storableText(name, 200))}: ${plain(
+      `Uma automação falhou em ${plain(storableText(name, 200))}`,
+      `Uma automação falhou em ${plain(storableText(name, 200))}: ${plain(
         storableText(reason, 500)
       )}`,
       true,

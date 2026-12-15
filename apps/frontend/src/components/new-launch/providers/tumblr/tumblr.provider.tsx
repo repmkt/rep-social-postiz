@@ -13,9 +13,9 @@ const TumblrSettings = () => {
 
   return (
     <>
-      <Input label="Title" {...form.register('title')} />
-      <Input label="Link URL" {...form.register('link')} />
-      <Input label="Source URL" {...form.register('sourceUrl')} />
+      <Input label="Título" {...form.register('title')} />
+      <Input label="URL do link" {...form.register('link')} />
+      <Input label="URL de origem" {...form.register('sourceUrl')} />
       <Input label="Tags" {...form.register('tags')} />
     </>
   );

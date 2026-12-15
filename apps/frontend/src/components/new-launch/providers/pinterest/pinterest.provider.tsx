@@ -15,11 +15,11 @@ const PinterestSettings: FC = () => {
   const { register, control } = useSettings();
   return (
     <div className="flex flex-col">
-      <Input label={'Title'} {...register('title')} />
+      <Input label={'Título'} {...register('title')} />
       <Input label={'Link'} {...register('link')} />
       <PinterestBoard {...register('board')} />
       <ColorPicker
-        label="Select Pin Color"
+        label="Selecione a cor do pin"
         name="dominant_color"
         enabled={false}
         canBeCancelled={true}

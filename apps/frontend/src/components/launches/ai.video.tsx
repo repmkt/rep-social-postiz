@@ -45,7 +45,7 @@ export const Modal: FC<{
 
     const customParams = form.getValues();
     if (!(await form.trigger())) {
-      toaster.show('Please fill all required fields', 'warning');
+      toaster.show('Preencha todos os campos obrigatórios', 'warning');
       return;
     }
     try {
@@ -61,11 +61,11 @@ export const Modal: FC<{
       if (image.status == 200 || image.status == 201) {
         onChange(await image.json());
       } else {
-        toaster.show('Video generation failed', 'warning');
+        toaster.show('Não foi possível gerar o vídeo', 'warning');
       }
     } catch (e) {
       toaster.show(
-        'Video generation failed or timed out — if it completes, it will appear in your media library',
+        'A geração do vídeo falhou ou demorou demais. Se terminar, ele aparecerá na sua biblioteca de mídia',
         'warning'
       );
     }
@@ -82,7 +82,7 @@ export const Modal: FC<{
         className="flex flex-col gap-[10px]"
       >
         {createPortal(
-          <>{data?.credits || 0} credits left</>,
+          <>{data?.credits || 0} créditos restantes</>,
           document.querySelector('.top-title-content') ||
             document.createElement('div')
         )}
@@ -106,7 +106,7 @@ export const Modal: FC<{
                       onClick={() => setPosition('horizontal')}
                       secondary={position === 'vertical'}
                     >
-                      Horizontal (Normal Post)
+                      Horizontal (post comum)
                     </Button>
                   </div>
                 </div>
@@ -115,7 +115,7 @@ export const Modal: FC<{
             </div>
             <div className="flex">
               <Button type="submit" className="flex-1">
-                Generate
+                Gerar
               </Button>
             </div>
           </div>
@@ -250,7 +250,7 @@ export const AiVideo: FC<{
             </svg>
           </div>
           <div className="text-[10px] font-[600] iconBreak:hidden block">
-            {t('ai', 'AI')} Video
+            {t('ai', 'AI')} Vídeo
           </div>
         </div>
       </div>

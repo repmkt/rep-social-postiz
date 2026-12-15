@@ -18,11 +18,11 @@ const MeweComponent: FC = () => {
   return (
     <div>
       <Select
-        label="Post To"
+        label="Publicar em"
         {...form.register('postType')}
       >
-        <option value="timeline">My Timeline</option>
-        <option value="group">Group</option>
+        <option value="timeline">Minha linha do tempo</option>
+        <option value="group">Grupo</option>
       </Select>
       {postType === 'group' && (
         <MeweGroupSelect {...form.register('group')} />

@@ -42,7 +42,7 @@ export const SelectList: FC<{
   return (
     <Select
       name={name}
-      label="Select List"
+      label="Selecione a lista"
       onChange={onChangeInner}
       value={currentMedia}
     >

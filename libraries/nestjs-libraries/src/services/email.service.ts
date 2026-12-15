@@ -75,6 +75,9 @@ export class EmailService {
       return;
     }
 
+    // REP Social: assunto do resumo de notificações (vem do workflow em inglês)
+    subject = subject.replace('[Postiz] Your latest notifications', '[REP Social] Suas últimas notificações');
+
     const settingsUrl = `${process.env.FRONTEND_URL}/settings`;
     // Mail clients show an unsubscribe link next to the sender, it opens the
     // settings where the email notifications can be turned off
@@ -128,7 +131,7 @@ export class EmailService {
                         margin: 0;
                     ">${process.env.EMAIL_FROM_NAME}</h2>
                     <div style="font-size: 12px">
-                      You can change your notification preferences in your <a href="${settingsUrl}">account settings.</a>
+                      Você pode mudar as preferências de notificação nas <a href="${settingsUrl}">configurações da conta</a>.
                      </div>
                 </div>
             </div>

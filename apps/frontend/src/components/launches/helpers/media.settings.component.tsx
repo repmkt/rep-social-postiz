@@ -196,7 +196,7 @@ export const CreateThumbnail: FC<{
       } catch (fallbackError) {
         console.error('Fallback capture also failed:', fallbackError);
         alert(
-          'Unable to capture frame. This might be due to CORS restrictions on the video source.'
+          'Não foi possível capturar o quadro. Pode ser uma restrição de CORS na origem do vídeo.'
         );
         setIsCapturing(false);
       }
@@ -258,7 +258,7 @@ export const CreateThumbnail: FC<{
               disabled={isCapturing}
               className="bg-forth text-white px-6 py-2 rounded-lg hover:bg-opacity-80 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {isCapturing ? 'Capturing...' : 'Select This Frame'}
+              {isCapturing ? 'Capturando...' : 'Usar este quadro'}
             </button>
           </div>
         </>
@@ -369,13 +369,13 @@ export const MediaComponentInner: FC<{
     <div className="mt-[10px] flex flex-col gap-[20px]">
       <div className="flex flex-col space-y-2">
         <label className="text-sm text-textColor font-medium">
-          Alt Text (for accessibility)
+          Texto alternativo (acessibilidade)
         </label>
         <input
           type="text"
           value={altText}
           onChange={(e) => setAltText(e.target.value)}
-          placeholder="Describe the image/video content..."
+          placeholder="Descreva o conteúdo da imagem ou do vídeo..."
           className="w-full px-3 py-2 bg-fifth border border-tableBorder rounded-lg text-textColor placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-forth focus:border-transparent"
         />
       </div>
@@ -386,11 +386,11 @@ export const MediaComponentInner: FC<{
             {!isEditingThumbnail ? (
               <div className="flex flex-col">
                 <div className="flex flex-col space-y-2">
-                  <span className="text-sm text-textColor">Thumbnail:</span>
+                  <span className="text-sm text-textColor">Miniatura:</span>
                   {(newThumbnail || thumbnail) && (
                     <img
                       src={newThumbnail || thumbnail}
-                      alt="Current thumbnail"
+                      alt="Miniatura atual"
                       className="max-w-full max-h-[500px] object-contain rounded-lg border border-tableBorder"
                     />
                   )}
@@ -403,13 +403,13 @@ export const MediaComponentInner: FC<{
                     onClick={() => setIsEditingThumbnail(true)}
                     className="bg-third text-textColor px-6 py-2 rounded-lg hover:bg-opacity-80 transition-all flex-1 border border-tableBorder whitespace-nowrap"
                   >
-                    Select Frame
+                    Selecionar quadro
                   </button>
                   <button
                     disabled={loading}
                     onClick={() =>
                       modals.openModal({
-                        title: 'Media Library',
+                        title: 'Biblioteca de mídia',
                         askClose: false,
                         closeOnEscape: true,
                         fullScreen: true,
@@ -433,7 +433,7 @@ export const MediaComponentInner: FC<{
                     }
                     className="bg-third text-textColor px-6 py-2 rounded-lg hover:bg-opacity-80 transition-all flex-1 border border-tableBorder whitespace-nowrap"
                   >
-                    From Gallery
+                    Da galeria
                   </button>
                   {(thumbnail || newThumbnail) && (
                     <button
@@ -444,7 +444,7 @@ export const MediaComponentInner: FC<{
                       }}
                       className="bg-red-600 text-white px-6 py-2 rounded-lg hover:bg-opacity-80 transition-all flex-1 border border-red-700 whitespace-nowrap"
                     >
-                      Clear
+                      Limpar
                     </button>
                   )}
                 </div>
@@ -472,7 +472,7 @@ export const MediaComponentInner: FC<{
                         strokeLinejoin="round"
                       />
                     </svg>
-                    <span>Back</span>
+                    <span>Voltar</span>
                   </button>
                 </div>
 
@@ -507,13 +507,13 @@ export const MediaComponentInner: FC<{
             onClick={onClose}
             className="flex-1 bg-gray-600 text-white px-6 py-2 rounded-lg hover:bg-opacity-80 transition-all"
           >
-            Cancel
+            Cancelar
           </button>
           <button
             onClick={save}
             className="flex-1 bg-forth text-white px-6 py-2 rounded-lg hover:bg-opacity-80 transition-all"
           >
-            Save Changes
+            Salvar alterações
           </button>
         </div>
       )}

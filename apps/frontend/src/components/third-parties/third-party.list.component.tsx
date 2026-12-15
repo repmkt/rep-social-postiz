@@ -49,7 +49,7 @@ export const ApiModal: FC<{
       });
 
       if (add.ok) {
-        toaster.show('Integration added successfully', 'success');
+        toaster.show('Integração adicionada com sucesso', 'success');
         if (closePopup) {
           closePopup();
         } else {
@@ -81,7 +81,7 @@ export const ApiModal: FC<{
           onSubmit={methods.handleSubmit(submit)}
         >
           <div className="pt-[10px]">
-            <Input label="API Key" name="api" />
+            <Input label="Chave de API" name="api" />
           </div>
           <div>
             <Button loading={loading} type="submit">
@@ -155,7 +155,7 @@ export const ThirdPartyListComponent: FC<{ reload: () => void }> = (props) => {
           <div className="whitespace-pre-wrap text-left text-lg">{p.title}</div>
           <div className="whitespace-pre-wrap text-left">{p.description}</div>
           <div className="w-full flex">
-            <Button className="w-full">Add</Button>
+            <Button className="w-full">Adicionar</Button>
           </div>
         </div>
       ))}

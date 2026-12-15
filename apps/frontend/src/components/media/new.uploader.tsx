@@ -150,7 +150,7 @@ export function useUppyUploader(props: {
               uppy2.log(error.message, 'error');
               uppy2.info(error.message, 'error', 5000);
               toast.show(
-                `Image file is too large. Maximum size allowed is 30MB.`
+                `A imagem é grande demais. O tamanho máximo é 30 MB.`
               );
               uppy2.removeFile(file.id); // Remove file from queue
               return reject(error);
@@ -163,7 +163,7 @@ export function useUppyUploader(props: {
               uppy2.log(error.message, 'error');
               uppy2.info(error.message, 'error', 5000);
               toast.show(
-                `Video file is too large. Maximum size allowed is 1GB.`
+                `O vídeo é grande demais. O tamanho máximo é 1 GB.`
               );
               uppy2.removeFile(file.id); // Remove file from queue
               return reject(error);

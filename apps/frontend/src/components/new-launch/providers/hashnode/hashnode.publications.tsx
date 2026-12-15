@@ -42,7 +42,7 @@ export const HashnodePublications: FC<{
   return (
     <Select
       name={name}
-      label="Select publication"
+      label="Selecione a publicação"
       onChange={onChangeInner}
       value={currentMedia}
     >

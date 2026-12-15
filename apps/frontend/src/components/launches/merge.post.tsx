@@ -11,8 +11,8 @@ export const MergePost: FC<{
   const notReversible = useCallback(async () => {
     if (
       await deleteDialog(
-        'Are you sure you want to merge all comments into one post? This action is not reversible.',
-        'Yes'
+        'Tem certeza de que deseja juntar todos os comentários em um só post? Esta ação não pode ser desfeita.',
+        'Sim'
       )
     ) {
       merge();

@@ -109,7 +109,7 @@ export const OAuthSelfHosted: FC<{
           saved Postiz login (email + password) into this form */}
       <Input
         name="instance_url"
-        label="Instance URL"
+        label="URL da instância"
         disableForm={true}
         removeError={true}
         value={instanceUrl}
@@ -142,7 +142,7 @@ export const OAuthSelfHosted: FC<{
         <div className="flex flex-col gap-[6px]">
           <Input
             name="email"
-            label="Email"
+            label="E-mail"
             type="email"
             disableForm={true}
             removeError={true}
@@ -175,7 +175,7 @@ export const OAuthSelfHosted: FC<{
           disabled={submitting}
           className="flex-1 bg-[#2A2929] hover:bg-[#3A3939] disabled:opacity-50 text-white rounded-[8px] py-[10px] px-[16px] text-[14px] font-semibold transition-colors"
         >
-          Back
+          Voltar
         </button>
       </div>
 

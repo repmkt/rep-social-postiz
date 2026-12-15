@@ -207,7 +207,7 @@ export function RegisterAfter({
                 {!isAfterProvider && (
                   <>
                     <Input
-                      label="Email"
+                      label="E-mail"
                       translationKey="label_email"
                       {...form.register('email')}
                       type="email"

@@ -145,8 +145,8 @@ export class OrganizationService {
       try {
         await this._notificationsService.sendEmail(
           body.email,
-          `${user.name || user.email} invited you to join "${org.name}"`,
-          `${inviter} has invited you to join the "${org.name}" team.<br /><a href="${url}">Accept the invitation</a> to get started.<br />The link will expire in 2 days.`
+          `${user.name || user.email} convidou você para a equipe "${org.name}" no REP Social`,
+          `${inviter} convidou você para a equipe "${org.name}" no REP Social.<br /><a href="${url}">Aceite o convite</a> para começar.<br />O link vale por 2 dias.`
         );
       } catch (err) {
         console.error('Could not send the team invitation email:', err);
@@ -248,9 +248,9 @@ export class OrganizationService {
     try {
       await this._notificationsService.sendEmail(
         member.user.email,
-        'Your role has been changed',
-        `Your role in the organization "${org.name}" has been changed to ${
-          role === 'ADMIN' ? 'Admin' : 'User'
+        'Seu papel na equipe mudou',
+        `Seu papel na equipe "${org.name}" agora é ${
+          role === 'ADMIN' ? 'Administrador' : 'Usuário'
         }.`
       );
     } catch (err) {

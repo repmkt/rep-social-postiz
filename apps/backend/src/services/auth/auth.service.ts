@@ -106,8 +106,8 @@ export class AuthService {
         const obj = { addedOrg, jwt: await this.jwt(create.users[0].user) };
         await this._emailService.sendEmailSync(
           body.email,
-          'Activate your account',
-          `Click <a href="${process.env.FRONTEND_URL}/auth/activate/${obj.jwt}">here</a> to activate your account`
+          'Ative sua conta no REP Social',
+          `<a href="${process.env.FRONTEND_URL}/auth/activate/${obj.jwt}">Clique aqui</a> para ativar sua conta.`
         );
         return obj;
       }
@@ -346,8 +346,8 @@ export class AuthService {
 
     await this._emailService.sendEmailSync(
       user.email,
-      'Reset your password',
-      `You have requested to reset your password. <br />Click <a href="${process.env.FRONTEND_URL}/auth/forgot/${resetValues}">here</a> to reset your password<br />The link will expire in 20 minutes`
+      'Redefina sua senha do REP Social',
+      `Recebemos um pedido para redefinir sua senha.<br /><a href="${process.env.FRONTEND_URL}/auth/forgot/${resetValues}">Clique aqui</a> para criar uma nova senha.<br />O link vale por 20 minutos.`
     );
   }
 
@@ -417,8 +417,8 @@ export class AuthService {
 
     await this._emailService.sendEmailSync(
       user.email,
-      'Activate your account',
-      `Click <a href="${process.env.FRONTEND_URL}/auth/activate/${jwt}">here</a> to activate your account`
+      'Ative sua conta no REP Social',
+      `<a href="${process.env.FRONTEND_URL}/auth/activate/${jwt}">Clique aqui</a> para ativar sua conta.`
     );
 
     return true;

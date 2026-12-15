@@ -82,7 +82,7 @@ export const UText: FC<{
   return (
     <div
       data-tooltip-id="tooltip"
-      data-tooltip-content="Underline"
+      data-tooltip-content="Sublinhado"
       onClick={mark}
       className="select-none cursor-pointer rounded-[6px] mobile:rounded-[8px] w-[30px] h-[30px] mobile:w-[40px] mobile:h-[40px] bg-newColColor mobile:bg-newSettings flex justify-center items-center"
     >

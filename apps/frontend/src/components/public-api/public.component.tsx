@@ -113,7 +113,7 @@ export const getMcpConfig = (
       case 'Claude Code':
         return {
           config: `claude mcp add postiz --transport http "${oauthUrl}"`,
-          hint: 'Run this command in your terminal.',
+          hint: 'Rode este comando no terminal.',
         };
       case 'Cursor':
         return {
@@ -137,7 +137,7 @@ export const getMcpConfig = (
       case 'Amp':
         return {
           config: `amp mcp add postiz ${oauthUrl}`,
-          hint: 'Run this command in your terminal.',
+          hint: 'Rode este comando no terminal.',
         };
       case 'Codex':
         return {
@@ -162,7 +162,7 @@ export const getMcpConfig = (
       case 'OpenClaw':
         return {
           config: `openclaw mcp add postiz --url ${oauthUrl} --transport streamable-http --auth oauth && openclaw mcp login postiz`,
-          hint: 'Run this command in your terminal.',
+          hint: 'Rode este comando no terminal.',
         };
       case 'NanoClaw':
         return {
@@ -176,7 +176,7 @@ export const getMcpConfig = (
     case 'Claude Code':
       return {
         config: `claude mcp add --transport http postiz ${urlBase} --header "Authorization: ${bearer}"`,
-        hint: 'Run this command in your terminal.',
+        hint: 'Rode este comando no terminal.',
       };
     case 'Cursor':
       return {
@@ -574,7 +574,7 @@ const McpSection = ({
 
 export const localCliSteps = [
   {
-    label: 'Install the CLI',
+    label: 'Instale a CLI',
     code: 'npm install -g postiz',
   },
   {
@@ -589,7 +589,7 @@ export const localCliSteps = [
 
 const ciCliSteps = [
   {
-    label: 'Install the CLI',
+    label: 'Instale a CLI',
     code: 'npm install -g postiz',
   },
   {

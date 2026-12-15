@@ -4,7 +4,7 @@ import { Metadata } from 'next';
 import { isGeneralServerSide } from '@gitroom/helpers/utils/is.general.server.side';
 
 export const metadata: Metadata = {
-  title: `REP Social Admin Stats`,
+  title: `REP Social · Estatísticas (admin)`,
   description: '',
 };
 

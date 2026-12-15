@@ -53,7 +53,7 @@ export const FacebookSettings = () => {
     <>
       <div className="pt-[20px]">
         <Select
-          label="Post Type"
+          label="Tipo de post"
           {...register('post_type', {
             value: 'post',
           })}
@@ -72,11 +72,11 @@ export const FacebookSettings = () => {
       {postCurrentType !== 'story' && (
         <>
           <Input
-            label={'Embedded URL (only for text Post)'}
+            label={'URL incorporada (só para post de texto)'}
             {...register('url')}
           />
           <Input
-            label={'Video Title (only for video Post)'}
+            label={'Título do vídeo (só para post de vídeo)'}
             {...register('title')}
           />
         </>
@@ -92,7 +92,7 @@ export const FacebookSettings = () => {
       {presetAvailable && (
         <>
           <Select
-            label="Background (applies to text-only posts shorter than 130 characters)"
+            label="Fundo (vale para posts só de texto com menos de 130 caracteres)"
             hideErrors
             {...register('text_format_preset_id')}
             style={

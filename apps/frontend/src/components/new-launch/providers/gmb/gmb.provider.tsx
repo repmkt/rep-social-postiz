@@ -13,50 +13,50 @@ import { useWatch } from 'react-hook-form';
 
 const topicTypes = [
   {
-    label: 'Standard Update',
+    label: 'Atualização comum',
     value: 'STANDARD',
   },
   {
-    label: 'Event',
+    label: 'Evento',
     value: 'EVENT',
   },
   {
-    label: 'Offer',
+    label: 'Oferta',
     value: 'OFFER',
   },
 ];
 
 const callToActionTypes = [
   {
-    label: 'None',
+    label: 'Nenhum',
     value: 'NONE',
   },
   {
-    label: 'Book',
+    label: 'Reservar',
     value: 'BOOK',
   },
   {
-    label: 'Order Online',
+    label: 'Pedir on-line',
     value: 'ORDER',
   },
   {
-    label: 'Shop',
+    label: 'Comprar',
     value: 'SHOP',
   },
   {
-    label: 'Learn More',
+    label: 'Saiba mais',
     value: 'LEARN_MORE',
   },
   {
-    label: 'Sign Up',
+    label: 'Cadastre-se',
     value: 'SIGN_UP',
   },
   {
-    label: 'Get Offer',
+    label: 'Ver oferta',
     value: 'GET_OFFER',
   },
   {
-    label: 'Call',
+    label: 'Ligar',
     value: 'CALL',
   },
 ];
@@ -69,7 +69,7 @@ const GmbSettings: FC = () => {
   return (
     <div className="flex flex-col gap-[10px]">
       <Select
-        label="Post Type"
+        label="Tipo de post"
         {...register('topicType', {
           value: 'STANDARD',
         })}
@@ -82,7 +82,7 @@ const GmbSettings: FC = () => {
       </Select>
 
       <Select
-        label="Call to Action"
+        label="Chamada para ação"
         {...register('callToActionType', {
           value: 'NONE',
         })}
@@ -98,7 +98,7 @@ const GmbSettings: FC = () => {
         callToActionType !== 'NONE' &&
         callToActionType !== 'CALL' && (
           <Input
-            label="Call to Action URL"
+            label="URL da chamada para ação"
             placeholder="https://example.com"
             {...register('callToActionUrl')}
           />
@@ -106,28 +106,28 @@ const GmbSettings: FC = () => {
 
       {topicType === 'EVENT' && (
         <div className="flex flex-col gap-[10px] mt-[10px] p-[15px] border border-input rounded-[8px]">
-          <div className="text-[14px] font-medium mb-[5px]">Event Details</div>
+          <div className="text-[14px] font-medium mb-[5px]">Detalhes do evento</div>
           <Input
-            label="Event Title"
-            placeholder="Event name"
+            label="Título do evento"
+            placeholder="Nome do evento"
             {...register('eventTitle')}
           />
           <div className="grid grid-cols-2 gap-[10px]">
             <Input
-              label="Start Date"
+              label="Data de início"
               type="date"
               {...register('eventStartDate')}
             />
-            <Input label="End Date" type="date" {...register('eventEndDate')} />
+            <Input label="Data de término" type="date" {...register('eventEndDate')} />
           </div>
           <div className="grid grid-cols-2 gap-[10px]">
             <Input
-              label="Start Time (optional)"
+              label="Hora de início (opcional)"
               type="time"
               {...register('eventStartTime')}
             />
             <Input
-              label="End Time (optional)"
+              label="Hora de término (opcional)"
               type="time"
               {...register('eventEndTime')}
             />
@@ -137,20 +137,20 @@ const GmbSettings: FC = () => {
 
       {topicType === 'OFFER' && (
         <div className="flex flex-col gap-[10px] mt-[10px] p-[15px] border border-input rounded-[8px]">
-          <div className="text-[14px] font-medium mb-[5px]">Offer Details</div>
+          <div className="text-[14px] font-medium mb-[5px]">Detalhes da oferta</div>
           <Input
-            label="Coupon Code (optional)"
+            label="Código do cupom (opcional)"
             placeholder="SAVE20"
             {...register('offerCouponCode')}
           />
           <Input
-            label="Redeem Online URL (optional)"
+            label="URL para resgate on-line (opcional)"
             placeholder="https://example.com/redeem"
             {...register('offerRedeemUrl')}
           />
           <Input
-            label="Terms & Conditions (optional)"
-            placeholder="Valid until..."
+            label="Termos e condições (opcional)"
+            placeholder="Válido até..."
             {...register('offerTerms')}
           />
         </div>

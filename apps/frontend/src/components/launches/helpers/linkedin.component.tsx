@@ -63,7 +63,7 @@ export const LinkedinCompanyPop: FC<{
         });
       }}
       data-tooltip-id="tooltip"
-      data-tooltip-content="Add a LinkedIn Company"
+      data-tooltip-content="Adicionar uma empresa do LinkedIn"
       className="mx-[10px] cursor-pointer"
       width="20"
       height="20"
@@ -125,7 +125,7 @@ export const LinkedinCompany: FC<{
       onSelect(options.value);
       onClose();
     } catch (e) {
-      toast.show('Failed to load profile', 'warning');
+      toast.show('Não foi possível carregar o perfil', 'warning');
     }
   };
   return (
@@ -133,7 +133,7 @@ export const LinkedinCompany: FC<{
       <div className="flex flex-col w-[500px] h-[250px] bg-sixth border-tableBorder border-2 rounded-xl pb-[20px] px-[20px] relative">
         <div className="flex">
           <div className="flex-1">
-            <TopTitle title={'Select Company'} />
+            <TopTitle title={'Selecione a empresa'} />
           </div>
           <button
             onClick={onClose}

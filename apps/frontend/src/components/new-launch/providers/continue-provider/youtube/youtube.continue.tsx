@@ -29,15 +29,15 @@ export const YoutubeContinue = withContinueProvider<
   emptyStateMessages: [
     {
       key: 'youtube_no_channels_found',
-      text: "We couldn't find any YouTube channels connected to your account.",
+      text: "Não encontramos nenhum canal do YouTube ligado à sua conta.",
     },
     {
       key: 'youtube_ensure_channel_exists',
-      text: 'Please ensure you have a YouTube channel created.',
+      text: 'Confira se você já criou um canal no YouTube.',
     },
     {
       key: 'youtube_try_again',
-      text: 'Please close this dialog, delete the integration and try again.',
+      text: 'Feche esta janela, exclua a integração e tente de novo.',
     },
   ],
   getItemId: (item) => item.id,
@@ -67,7 +67,7 @@ export const YoutubeContinue = withContinueProvider<
       )}
       {item.subscriberCount && (
         <div className="text-xs text-gray-400">
-          {parseInt(item.subscriberCount).toLocaleString()} subscribers
+          {parseInt(item.subscriberCount).toLocaleString()} inscritos
         </div>
       )}
     </>

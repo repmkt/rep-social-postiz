@@ -1,0 +1,1717 @@
+[
+  {
+    "arq": "apps/frontend/src/app/(app)/(preview)/p/[id]/page.tsx",
+    "de": "title: `REP Social Preview`",
+    "para": "title: `REP Social · Prévia`"
+  },
+  {
+    "arq": "apps/frontend/src/app/(app)/(preview)/p/[id]/page.tsx",
+    "de": "alt=\"Logo\"",
+    "para": "alt=\"Logo\""
+  },
+  {
+    "arq": "apps/frontend/src/app/(app)/(preview)/review-ask/[action]/page.tsx",
+    "de": "title: `REP Social Review`",
+    "para": "title: `REP Social · Revisão`"
+  },
+  {
+    "arq": "apps/frontend/src/app/(app)/(site)/admin/errors/page.tsx",
+    "de": "title: `REP Social Admin Errors`",
+    "para": "title: `REP Social · Erros (admin)`"
+  },
+  {
+    "arq": "apps/frontend/src/app/(app)/(site)/admin/stats/page.tsx",
+    "de": "title: `REP Social Admin Stats`",
+    "para": "title: `REP Social · Estatísticas (admin)`"
+  },
+  {
+    "arq": "apps/frontend/src/app/(app)/(site)/analytics/page.tsx",
+    "de": "title: `REP Social Analytics`",
+    "para": "title: `REP Social · Análises`"
+  },
+  {
+    "arq": "apps/frontend/src/app/(app)/(site)/automations/page.tsx",
+    "de": "title: `REP Social Automations`",
+    "para": "title: `REP Social · Automações`"
+  },
+  {
+    "arq": "apps/frontend/src/app/(app)/(site)/billing/page.tsx",
+    "de": "title: `REP Social Billing`",
+    "para": "title: `REP Social · Cobrança`"
+  },
+  {
+    "arq": "apps/frontend/src/app/(app)/(site)/err/page.tsx",
+    "de": "title: 'Error'",
+    "para": "title: 'Erro'"
+  },
+  {
+    "arq": "apps/frontend/src/app/(app)/(site)/media/page.tsx",
+    "de": "title: `REP Social Media`",
+    "para": "title: `REP Social · Mídia`"
+  },
+  {
+    "arq": "apps/frontend/src/app/(app)/(site)/settings/page.tsx",
+    "de": "title: `REP Social Settings`",
+    "para": "title: `REP Social · Configurações`"
+  },
+  {
+    "arq": "apps/frontend/src/app/(app)/auth/forgot/[token]/page.tsx",
+    "de": "title: `REP Social Forgot Password`",
+    "para": "title: `REP Social · Esqueci a senha`"
+  },
+  {
+    "arq": "apps/frontend/src/app/(app)/auth/forgot/page.tsx",
+    "de": "title: `REP Social Forgot Password`",
+    "para": "title: `REP Social · Esqueci a senha`"
+  },
+  {
+    "arq": "apps/frontend/src/app/(app)/auth/login/page.tsx",
+    "de": "title: `REP Social Login`",
+    "para": "title: `REP Social · Entrar`"
+  },
+  {
+    "arq": "apps/frontend/src/app/(app)/auth/page.tsx",
+    "de": "title: `REP Social Register`",
+    "para": "title: `REP Social · Cadastro`"
+  },
+  {
+    "arq": "apps/frontend/src/app/(app)/integrations/connect/layout.tsx",
+    "de": "title: 'Connect Channel'",
+    "para": "title: 'Conectar canal'"
+  },
+  {
+    "arq": "apps/frontend/src/components/auth/after.activate.tsx",
+    "de": " This user is already activated,\n          <",
+    "para": " Este usuário já está ativado,\n          <"
+  },
+  {
+    "arq": "apps/frontend/src/components/auth/forgot-return.tsx",
+    "de": "label=\"New Password\"",
+    "para": "label=\"Nova senha\""
+  },
+  {
+    "arq": "apps/frontend/src/components/auth/forgot-return.tsx",
+    "de": "label=\"Repeat Password\"",
+    "para": "label=\"Repita a senha\""
+  },
+  {
+    "arq": "apps/frontend/src/components/auth/forgot.tsx",
+    "de": "label=\"Email\"",
+    "para": "label=\"E-mail\""
+  },
+  {
+    "arq": "apps/frontend/src/components/auth/register.tsx",
+    "de": "label=\"Email\"",
+    "para": "label=\"E-mail\""
+  },
+  {
+    "arq": "apps/frontend/src/components/autopost/autopost.tsx",
+    "de": "label=\"Title\"",
+    "para": "label=\"Título\""
+  },
+  {
+    "arq": "apps/frontend/src/components/autopost/autopost.tsx",
+    "de": "label=\"Should we sync the current last post?\"",
+    "para": "label=\"Sincronizar o último post atual?\""
+  },
+  {
+    "arq": "apps/frontend/src/components/autopost/autopost.tsx",
+    "de": "label=\"Autogenerate content\"",
+    "para": "label=\"Gerar conteúdo automaticamente\""
+  },
+  {
+    "arq": "apps/frontend/src/components/autopost/autopost.tsx",
+    "de": "label=\"Generate Picture?\"",
+    "para": "label=\"Gerar imagem?\""
+  },
+  {
+    "arq": "apps/frontend/src/components/autopost/autopost.tsx",
+    "de": "label=\"Integrations\"",
+    "para": "label=\"Integrações\""
+  },
+  {
+    "arq": "apps/frontend/src/components/billing/first.billing.component.tsx",
+    "de": "title=\"Postiz Tutorial\"",
+    "para": "title=\"Tutorial do REP Social\""
+  },
+  {
+    "arq": "apps/frontend/src/components/billing/main.billing.component.tsx",
+    "de": "deleteDialog(\n              'We could not charge your credit card, please update your payment method',\n              'Update',\n              'Payment Method Required'\n            )",
+    "para": "deleteDialog(\n              'We could not charge your credit card, please update your payment method',\n              'Atualizar',\n              'Payment Method Required'\n            )"
+  },
+  {
+    "arq": "apps/frontend/src/components/launches/add.provider.component.tsx",
+    "de": "title: 'Add Channel'",
+    "para": "title: 'Adicionar canal'"
+  },
+  {
+    "arq": "apps/frontend/src/components/launches/add.provider.component.tsx",
+    "de": "title={`Instance URL`}",
+    "para": "title={`URL da instância`}"
+  },
+  {
+    "arq": "apps/frontend/src/components/launches/add.provider.component.tsx",
+    "de": " We will store your cookies securely to facilitate the connection.\n        <",
+    "para": " Vamos guardar seus cookies com segurança para facilitar a conexão.\n        <"
+  },
+  {
+    "arq": "apps/frontend/src/components/launches/add.provider.component.tsx",
+    "de": " Postiz does not take responsibility for any issues arising or account\n          termination due to the use of this method.\n        <",
+    "para": " O REP Social não se responsabiliza por problemas ou pelo encerramento da conta causados pelo uso deste método.\n        <"
+  },
+  {
+    "arq": "apps/frontend/src/components/launches/add.provider.component.tsx",
+    "de": "toaster.show(\n              'Invite link copied to clipboard, link will be available for 1 hour',\n              'success'\n            )",
+    "para": "toaster.show(\n              'Link de convite copiado. Ele vale por 1 hora',\n              'success'\n            )"
+  },
+  {
+    "arq": "apps/frontend/src/components/launches/ai.image.tsx",
+    "de": " Image\n          <",
+    "para": " Imagem\n          <"
+  },
+  {
+    "arq": "apps/frontend/src/components/launches/ai.video.tsx",
+    "de": "toaster.show('Please fill all required fields', 'warning')",
+    "para": "toaster.show('Preencha todos os campos obrigatórios', 'warning')"
+  },
+  {
+    "arq": "apps/frontend/src/components/launches/ai.video.tsx",
+    "de": "toaster.show('Video generation failed', 'warning')",
+    "para": "toaster.show('Não foi possível gerar o vídeo', 'warning')"
+  },
+  {
+    "arq": "apps/frontend/src/components/launches/ai.video.tsx",
+    "de": "toaster.show(\n        'Video generation failed or timed out — if it completes, it will appear in your media library',\n        'warning'\n      )",
+    "para": "toaster.show(\n        'A geração do vídeo falhou ou demorou demais. Se terminar, ele aparecerá na sua biblioteca de mídia',\n        'warning'\n      )"
+  },
+  {
+    "arq": "apps/frontend/src/components/launches/ai.video.tsx",
+    "de": " credits left<",
+    "para": " créditos restantes<"
+  },
+  {
+    "arq": "apps/frontend/src/components/launches/ai.video.tsx",
+    "de": " Vertical (Stories, Reels)\n                    <",
+    "para": " Vertical (Stories, Reels)\n                    <"
+  },
+  {
+    "arq": "apps/frontend/src/components/launches/ai.video.tsx",
+    "de": " Horizontal (Normal Post)\n                    <",
+    "para": " Horizontal (post comum)\n                    <"
+  },
+  {
+    "arq": "apps/frontend/src/components/launches/ai.video.tsx",
+    "de": " Generate\n              <",
+    "para": " Gerar\n              <"
+  },
+  {
+    "arq": "apps/frontend/src/components/launches/ai.video.tsx",
+    "de": " Video\n          <",
+    "para": " Vídeo\n          <"
+  },
+  {
+    "arq": "apps/frontend/src/components/launches/bot.picture.tsx",
+    "de": "alt=\"Bot Picture\"",
+    "para": "alt=\"Foto do bot\""
+  },
+  {
+    "arq": "apps/frontend/src/components/launches/comments/comment.component.tsx",
+    "de": "? 'Add comment'",
+    "para": "? 'Adicionar comentário'"
+  },
+  {
+    "arq": "apps/frontend/src/components/launches/comments/comment.component.tsx",
+    "de": "? 'Update'",
+    "para": "? 'Atualizar'"
+  },
+  {
+    "arq": "apps/frontend/src/components/launches/comments/comment.component.tsx",
+    "de": ": 'Add comment'",
+    "para": ": 'Adicionar comentário'"
+  },
+  {
+    "arq": "apps/frontend/src/components/launches/comments/comment.component.tsx",
+    "de": "deleteDialog(\n        'Are you sure you want to delete this comment?',\n        'Yes, Delete'\n      )",
+    "para": "deleteDialog(\n        'Tem certeza de que deseja excluir este comentário?',\n        'Sim, excluir'\n      )"
+  },
+  {
+    "arq": "apps/frontend/src/components/launches/general.preview.component.tsx",
+    "de": "? 'Global Edit'",
+    "para": "? 'Edição geral'"
+  },
+  {
+    "arq": "apps/frontend/src/components/launches/general.preview.component.tsx",
+    "de": "aria-label=\"Verified account\"",
+    "para": "aria-label=\"Conta verificada\""
+  },
+  {
+    "arq": "apps/frontend/src/components/launches/helpers/date.picker.tsx",
+    "de": "label=\"Pick time\"",
+    "para": "label=\"Escolher horário\""
+  },
+  {
+    "arq": "apps/frontend/src/components/launches/helpers/linkedin.component.tsx",
+    "de": "data-tooltip-content=\"Add a LinkedIn Company\"",
+    "para": "data-tooltip-content=\"Adicionar uma empresa do LinkedIn\""
+  },
+  {
+    "arq": "apps/frontend/src/components/launches/helpers/linkedin.component.tsx",
+    "de": "toast.show('Failed to load profile', 'warning')",
+    "para": "toast.show('Não foi possível carregar o perfil', 'warning')"
+  },
+  {
+    "arq": "apps/frontend/src/components/launches/helpers/linkedin.component.tsx",
+    "de": "title={'Select Company'}",
+    "para": "title={'Selecione a empresa'}"
+  },
+  {
+    "arq": "apps/frontend/src/components/launches/helpers/media.settings.component.tsx",
+    "de": "alert(\n          'Unable to capture frame. This might be due to CORS restrictions on the video source.'\n        )",
+    "para": "alert(\n          'Não foi possível capturar o quadro. Pode ser uma restrição de CORS na origem do vídeo.'\n        )"
+  },
+  {
+    "arq": "apps/frontend/src/components/launches/helpers/media.settings.component.tsx",
+    "de": "? 'Capturing...'",
+    "para": "? 'Capturando...'"
+  },
+  {
+    "arq": "apps/frontend/src/components/launches/helpers/media.settings.component.tsx",
+    "de": ": 'Select This Frame'",
+    "para": ": 'Usar este quadro'"
+  },
+  {
+    "arq": "apps/frontend/src/components/launches/helpers/media.settings.component.tsx",
+    "de": " Alt Text (for accessibility)\n        <",
+    "para": " Texto alternativo (acessibilidade)\n        <"
+  },
+  {
+    "arq": "apps/frontend/src/components/launches/helpers/media.settings.component.tsx",
+    "de": "placeholder=\"Describe the image/video content...\"",
+    "para": "placeholder=\"Descreva o conteúdo da imagem ou do vídeo...\""
+  },
+  {
+    "arq": "apps/frontend/src/components/launches/helpers/media.settings.component.tsx",
+    "de": ">Thumbnail:<",
+    "para": ">Miniatura:<"
+  },
+  {
+    "arq": "apps/frontend/src/components/launches/helpers/media.settings.component.tsx",
+    "de": "alt=\"Current thumbnail\"",
+    "para": "alt=\"Miniatura atual\""
+  },
+  {
+    "arq": "apps/frontend/src/components/launches/helpers/media.settings.component.tsx",
+    "de": " Select Frame\n                  <",
+    "para": " Selecionar quadro\n                  <"
+  },
+  {
+    "arq": "apps/frontend/src/components/launches/helpers/media.settings.component.tsx",
+    "de": "title: 'Media Library'",
+    "para": "title: 'Biblioteca de mídia'"
+  },
+  {
+    "arq": "apps/frontend/src/components/launches/helpers/media.settings.component.tsx",
+    "de": " From Gallery\n                  <",
+    "para": " Da galeria\n                  <"
+  },
+  {
+    "arq": "apps/frontend/src/components/launches/helpers/media.settings.component.tsx",
+    "de": " Clear\n                    <",
+    "para": " Limpar\n                    <"
+  },
+  {
+    "arq": "apps/frontend/src/components/launches/helpers/media.settings.component.tsx",
+    "de": ">Back<",
+    "para": ">Voltar<"
+  },
+  {
+    "arq": "apps/frontend/src/components/launches/helpers/media.settings.component.tsx",
+    "de": " Cancel\n          <",
+    "para": " Cancelar\n          <"
+  },
+  {
+    "arq": "apps/frontend/src/components/launches/helpers/media.settings.component.tsx",
+    "de": " Save Changes\n          <",
+    "para": " Salvar alterações\n          <"
+  },
+  {
+    "arq": "apps/frontend/src/components/launches/helpers/pick.platform.component.tsx",
+    "de": "deleteDialog(\n            'Are you sure you want to remove this platform?'\n          )",
+    "para": "deleteDialog(\n            'Tem certeza de que deseja remover esta rede?'\n          )"
+  },
+  {
+    "arq": "apps/frontend/src/components/launches/internal.channels.tsx",
+    "de": "label=\"Delay\"",
+    "para": "label=\"Atraso\""
+  },
+  {
+    "arq": "apps/frontend/src/components/launches/launches.component.tsx",
+    "de": "alt=\"No channels\"",
+    "para": "alt=\"Nenhum canal\""
+  },
+  {
+    "arq": "apps/frontend/src/components/launches/merge.post.tsx",
+    "de": "deleteDialog(\n        'Are you sure you want to merge all comments into one post? This action is not reversible.',\n        'Yes'\n      )",
+    "para": "deleteDialog(\n        'Tem certeza de que deseja juntar todos os comentários em um só post? Esta ação não pode ser desfeita.',\n        'Sim'\n      )"
+  },
+  {
+    "arq": "apps/frontend/src/components/launches/polonto/polonto.picture.generation.tsx",
+    "de": ": 'Generate'",
+    "para": ": 'Gerar'"
+  },
+  {
+    "arq": "apps/frontend/src/components/launches/separate.post.tsx",
+    "de": "deleteDialog(\n        'Are you sure you want to separate all posts? This action is not reversible.',\n        'Yes'\n      )",
+    "para": "deleteDialog(\n        'Tem certeza de que deseja separar todos os posts? Esta ação não pode ser desfeita.',\n        'Sim'\n      )"
+  },
+  {
+    "arq": "apps/frontend/src/components/launches/web3/providers/telegram.provider.tsx",
+    "de": "toaster.show('Copied to clipboard', 'success')",
+    "para": "toaster.show('Copiado', 'success')"
+  },
+  {
+    "arq": "apps/frontend/src/components/layout/continue.provider.tsx",
+    "de": "title: 'Configure Channel'",
+    "para": "title: 'Configurar canal'"
+  },
+  {
+    "arq": "apps/frontend/src/components/layout/drop.files.tsx",
+    "de": "toaster.show('Upload current in progress, please wait and then try again.', 'warning')",
+    "para": "toaster.show('Há um envio em andamento. Aguarde e tente de novo.', 'warning')"
+  },
+  {
+    "arq": "apps/frontend/src/components/layout/impersonate.tsx",
+    "de": "deleteDialog(\n          'Are you sure you want to add a user subscription?',\n          'Add'\n        )",
+    "para": "deleteDialog(\n          'Are you sure you want to add a user subscription?',\n          'Adicionar'\n        )"
+  },
+  {
+    "arq": "apps/frontend/src/components/layout/impersonate.tsx",
+    "de": "label=\"Email\"",
+    "para": "label=\"E-mail\""
+  },
+  {
+    "arq": "apps/frontend/src/components/layout/impersonate.tsx",
+    "de": "label=\"Role\"",
+    "para": "label=\"Função\""
+  },
+  {
+    "arq": "apps/frontend/src/components/layout/organization.selector.tsx",
+    "de": ">Select Organization<",
+    "para": ">Selecione a organização<"
+  },
+  {
+    "arq": "apps/frontend/src/components/layout/organization.selector.tsx",
+    "de": "? 'Super-Admin'",
+    "para": "? 'Superadministrador'"
+  },
+  {
+    "arq": "apps/frontend/src/components/layout/pre-condition.component.tsx",
+    "de": " This social channel was previously connected to another Postiz account.\n        {",
+    "para": " Este canal já foi conectado a outra conta do REP Social.\n        {"
+  },
+  {
+    "arq": "apps/frontend/src/components/layout/pre-condition.component.tsx",
+    "de": ">Cancel<",
+    "para": ">Cancelar<"
+  },
+  {
+    "arq": "apps/frontend/src/components/media/media.component.tsx",
+    "de": "aria-label=\"Go to previous page\"",
+    "para": "aria-label=\"Ir para a página anterior\""
+  },
+  {
+    "arq": "apps/frontend/src/components/media/media.component.tsx",
+    "de": "aria-label=\"Go to next page\"",
+    "para": "aria-label=\"Ir para a próxima página\""
+  },
+  {
+    "arq": "apps/frontend/src/components/media/new.uploader.tsx",
+    "de": "toast.show(\n                `Image file is too large. Maximum size allowed is 30MB.`\n              )",
+    "para": "toast.show(\n                `A imagem é grande demais. O tamanho máximo é 30 MB.`\n              )"
+  },
+  {
+    "arq": "apps/frontend/src/components/media/new.uploader.tsx",
+    "de": "toast.show(\n                `Video file is too large. Maximum size allowed is 1GB.`\n              )",
+    "para": "toast.show(\n                `O vídeo é grande demais. O tamanho máximo é 1 GB.`\n              )"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/a.component.tsx",
+    "de": "data-tooltip-content=\"Link\"",
+    "para": "data-tooltip-content=\"Link\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/bold.text.tsx",
+    "de": "data-tooltip-content=\"Bold Text\"",
+    "para": "data-tooltip-content=\"Negrito\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/bullets.component.tsx",
+    "de": "data-tooltip-content=\"Bullets\"",
+    "para": "data-tooltip-content=\"Marcadores\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/delay.component.tsx",
+    "de": "placeholder=\"Custom min\"",
+    "para": "placeholder=\"Minutos personalizados\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/delay.component.tsx",
+    "de": " Set\n              <",
+    "para": " Definir\n              <"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/delay.component.tsx",
+    "de": " Remove delay\n            <",
+    "para": " Remover atraso\n            <"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/dummy.code.component.tsx",
+    "de": "title={`Output`}",
+    "para": "title={`Resultado`}"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/dummy.code.component.tsx",
+    "de": "toaster.show('Code copied to clipboard', 'success')",
+    "para": "toaster.show('Código copiado', 'success')"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/dummy.code.component.tsx",
+    "de": " Copy Code\n        <",
+    "para": " Copiar código\n        <"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/editor.tsx",
+    "de": "toaster.show(\n          'Upload current in progress, please wait and then try again.',\n          'warning'\n        )",
+    "para": "toaster.show(\n          'Há um envio em andamento. Aguarde e tente de novo.',\n          'warning'\n        )"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/finisher/thread.finisher.tsx",
+    "de": ">Add a thread finisher<",
+    "para": ">Adicionar fechamento do fio<"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/heading.component.tsx",
+    "de": "data-tooltip-content=\"Title\"",
+    "para": "data-tooltip-content=\"Título\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/manage.modal.tsx",
+    "de": " Save Set\n              <",
+    "para": " Salvar conjunto\n              <"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/mention.component.tsx",
+    "de": " We don't have autocomplete for this social media\n        <",
+    "para": " Não há preenchimento automático para esta rede\n        <"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/mention.component.tsx",
+    "de": " Loading...\n        <",
+    "para": " Carregando...\n        <"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/mention.component.tsx",
+    "de": " No results found\n          <",
+    "para": " Nenhum resultado encontrado\n          <"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/mention.component.tsx",
+    "de": ">Loading...<",
+    "para": ">Carregando...<"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/continue-provider/facebook/facebook.continue.tsx",
+    "de": "text: \"We couldn't find any business connected to the selected pages.\"",
+    "para": "text: \"Não encontramos nenhuma empresa ligada às páginas selecionadas.\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/continue-provider/facebook/facebook.continue.tsx",
+    "de": "text: 'We recommend you to connect all the pages and all the businesses.'",
+    "para": "text: 'Recomendamos conectar todas as páginas e todas as empresas.'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/continue-provider/facebook/facebook.continue.tsx",
+    "de": "text: 'Please close this dialog, delete your integration and add a new channel again.'",
+    "para": "text: 'Feche esta janela, exclua a integração e adicione o canal de novo.'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/continue-provider/facebook/facebook.continue.tsx",
+    "de": "text: 'Not selectable: page not granted to Postiz'",
+    "para": "text: 'Indisponível: a página não foi liberada para o REP Social'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/continue-provider/facebook/facebook.continue.tsx",
+    "de": "text: 'You did not grant Postiz access to this Page in the Facebook dialog.\\nReconnect the channel, click Edit settings on the Facebook screen, choose to opt in to current Pages only, and tick this Page together with your other connected Pages.'",
+    "para": "text: 'Você não liberou o acesso do REP Social a esta Página na janela do Facebook.\\nReconecte o canal, clique em Editar configurações na tela do Facebook, escolha liberar só as Páginas atuais e marque esta Página junto com as outras Páginas já conectadas.'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/continue-provider/gmb/gmb.continue.tsx",
+    "de": "text: \"We couldn't find any business locations connected to your account.\"",
+    "para": "text: \"Não encontramos nenhum local de empresa ligado à sua conta.\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/continue-provider/gmb/gmb.continue.tsx",
+    "de": "text: 'Please ensure your business is verified on Google My Business.'",
+    "para": "text: 'Confira se sua empresa está verificada no Perfil da Empresa no Google.'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/continue-provider/gmb/gmb.continue.tsx",
+    "de": "text: 'Please close this dialog, delete the integration and try again.'",
+    "para": "text: 'Feche esta janela, exclua a integração e tente de novo.'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/continue-provider/instagram/instagram.continue.tsx",
+    "de": "text: \"We couldn't find any business connected to the selected pages.\"",
+    "para": "text: \"Não encontramos nenhuma empresa ligada às páginas selecionadas.\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/continue-provider/instagram/instagram.continue.tsx",
+    "de": "text: 'We recommend you to connect all the pages and all the businesses.'",
+    "para": "text: 'Recomendamos conectar todas as páginas e todas as empresas.'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/continue-provider/instagram/instagram.continue.tsx",
+    "de": "text: 'Please close this dialog, delete your integration and add a new channel again.'",
+    "para": "text: 'Feche esta janela, exclua a integração e adicione o canal de novo.'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/continue-provider/instagram/instagram.continue.tsx",
+    "de": "text: 'Not selectable: page not granted to Postiz'",
+    "para": "text: 'Indisponível: a página não foi liberada para o REP Social'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/continue-provider/instagram/instagram.continue.tsx",
+    "de": "text: 'You did not grant Postiz access to this Page in the Facebook dialog.\\nReconnect the channel, click Edit settings on the Facebook screen, choose to opt in to current Pages only, and tick this Page together with your other connected Pages.'",
+    "para": "text: 'Você não liberou o acesso do REP Social a esta Página na janela do Facebook.\\nReconecte o canal, clique em Editar configurações na tela do Facebook, escolha liberar só as Páginas atuais e marque esta Página junto com as outras Páginas já conectadas.'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/continue-provider/linkedin/linkedin.continue.tsx",
+    "de": "text: \"We couldn't find any business connected to your LinkedIn Page.\"",
+    "para": "text: \"Não encontramos nenhuma empresa ligada à sua página do LinkedIn.\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/continue-provider/linkedin/linkedin.continue.tsx",
+    "de": "text: 'Please close this dialog, create a new page, and add a new channel again.'",
+    "para": "text: 'Feche esta janela, crie uma página nova e adicione o canal de novo.'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/continue-provider/tumblr/tumblr.continue.tsx",
+    "de": "text: \"We couldn't find any Tumblr blogs connected to your account.\"",
+    "para": "text: \"Não encontramos nenhum blog do Tumblr ligado à sua conta.\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/continue-provider/tumblr/tumblr.continue.tsx",
+    "de": "text: 'Please ensure your Tumblr account has a blog you can post to.'",
+    "para": "text: 'Confira se sua conta do Tumblr tem um blog em que você possa publicar.'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/continue-provider/tumblr/tumblr.continue.tsx",
+    "de": "text: 'Please close this dialog, delete the integration and try again.'",
+    "para": "text: 'Feche esta janela, exclua a integração e tente de novo.'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/continue-provider/tumblr/tumblr.continue.tsx",
+    "de": " followers\n        <",
+    "para": " seguidores\n        <"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/continue-provider/tumblr/tumblr.continue.tsx",
+    "de": ">Primary<",
+    "para": ">Principal<"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/continue-provider/youtube/youtube.continue.tsx",
+    "de": "text: \"We couldn't find any YouTube channels connected to your account.\"",
+    "para": "text: \"Não encontramos nenhum canal do YouTube ligado à sua conta.\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/continue-provider/youtube/youtube.continue.tsx",
+    "de": "text: 'Please ensure you have a YouTube channel created.'",
+    "para": "text: 'Confira se você já criou um canal no YouTube.'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/continue-provider/youtube/youtube.continue.tsx",
+    "de": "text: 'Please close this dialog, delete the integration and try again.'",
+    "para": "text: 'Feche esta janela, exclua a integração e tente de novo.'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/continue-provider/youtube/youtube.continue.tsx",
+    "de": " subscribers\n        <",
+    "para": " inscritos\n        <"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/devto/devto.provider.tsx",
+    "de": "label=\"Title\"",
+    "para": "label=\"Título\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/devto/devto.provider.tsx",
+    "de": "label=\"Canonical Link\"",
+    "para": "label=\"Link canônico\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/devto/devto.provider.tsx",
+    "de": "label=\"Cover picture\"",
+    "para": "label=\"Imagem de capa\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/devto/devto.provider.tsx",
+    "de": "description=\"Add a cover picture\"",
+    "para": "description=\"Adicione uma imagem de capa\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/devto/devto.provider.tsx",
+    "de": "label=\"Tags (Maximum 4)\"",
+    "para": "label=\"Tags (máximo 4)\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/devto/select.organization.tsx",
+    "de": "label=\"Select organization\"",
+    "para": "label=\"Selecione a organização\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/discord/discord.channel.select.tsx",
+    "de": "label=\"Select Channel\"",
+    "para": "label=\"Selecione o canal\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/dribbble/dribbble.provider.tsx",
+    "de": "label={'Title'}",
+    "para": "label={'Título'}"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/dribbble/dribbble.teams.tsx",
+    "de": "label=\"Select a team\"",
+    "para": "label=\"Selecione uma equipe\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/facebook/facebook.preview.tsx",
+    "de": ">You & 12 other<",
+    "para": ">Você e mais 12<"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/facebook/facebook.preview.tsx",
+    "de": ">20 Comments<",
+    "para": ">20 comentários<"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/facebook/facebook.preview.tsx",
+    "de": ">Like<",
+    "para": ">Curtir<"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/facebook/facebook.preview.tsx",
+    "de": ">Comments<",
+    "para": ">Comentários<"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/facebook/facebook.preview.tsx",
+    "de": ">Share<",
+    "para": ">Compartilhar<"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/facebook/facebook.preview.tsx",
+    "de": ">Most relevant<",
+    "para": ">Mais relevantes<"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/facebook/facebook.preview.tsx",
+    "de": ">Reply<",
+    "para": ">Responder<"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/facebook/facebook.provider.tsx",
+    "de": "label: 'Post'",
+    "para": "label: 'Post'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/facebook/facebook.provider.tsx",
+    "de": "label: 'Story'",
+    "para": "label: 'Story'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/facebook/facebook.provider.tsx",
+    "de": "label=\"Post Type\"",
+    "para": "label=\"Tipo de post\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/facebook/facebook.provider.tsx",
+    "de": "label={'Embedded URL (only for text Post)'}",
+    "para": "label={'URL incorporada (só para post de texto)'}"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/facebook/facebook.provider.tsx",
+    "de": "label={'Video Title (only for video Post)'}",
+    "para": "label={'Título do vídeo (só para post de vídeo)'}"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/facebook/facebook.provider.tsx",
+    "de": "label=\"Background (applies to text-only posts shorter than 130 characters)\"",
+    "para": "label=\"Fundo (vale para posts só de texto com menos de 130 caracteres)\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/gmb/gmb.provider.tsx",
+    "de": "label: 'Standard Update'",
+    "para": "label: 'Atualização comum'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/gmb/gmb.provider.tsx",
+    "de": "label: 'Event'",
+    "para": "label: 'Evento'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/gmb/gmb.provider.tsx",
+    "de": "label: 'Offer'",
+    "para": "label: 'Oferta'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/gmb/gmb.provider.tsx",
+    "de": "label: 'None'",
+    "para": "label: 'Nenhum'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/gmb/gmb.provider.tsx",
+    "de": "label: 'Book'",
+    "para": "label: 'Reservar'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/gmb/gmb.provider.tsx",
+    "de": "label: 'Order Online'",
+    "para": "label: 'Pedir on-line'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/gmb/gmb.provider.tsx",
+    "de": "label: 'Shop'",
+    "para": "label: 'Comprar'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/gmb/gmb.provider.tsx",
+    "de": "label: 'Learn More'",
+    "para": "label: 'Saiba mais'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/gmb/gmb.provider.tsx",
+    "de": "label: 'Sign Up'",
+    "para": "label: 'Cadastre-se'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/gmb/gmb.provider.tsx",
+    "de": "label: 'Get Offer'",
+    "para": "label: 'Ver oferta'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/gmb/gmb.provider.tsx",
+    "de": "label: 'Call'",
+    "para": "label: 'Ligar'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/gmb/gmb.provider.tsx",
+    "de": "label=\"Post Type\"",
+    "para": "label=\"Tipo de post\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/gmb/gmb.provider.tsx",
+    "de": "label=\"Call to Action\"",
+    "para": "label=\"Chamada para ação\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/gmb/gmb.provider.tsx",
+    "de": "label=\"Call to Action URL\"",
+    "para": "label=\"URL da chamada para ação\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/gmb/gmb.provider.tsx",
+    "de": ">Event Details<",
+    "para": ">Detalhes do evento<"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/gmb/gmb.provider.tsx",
+    "de": "label=\"Event Title\"",
+    "para": "label=\"Título do evento\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/gmb/gmb.provider.tsx",
+    "de": "placeholder=\"Event name\"",
+    "para": "placeholder=\"Nome do evento\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/gmb/gmb.provider.tsx",
+    "de": "label=\"Start Date\"",
+    "para": "label=\"Data de início\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/gmb/gmb.provider.tsx",
+    "de": "label=\"End Date\"",
+    "para": "label=\"Data de término\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/gmb/gmb.provider.tsx",
+    "de": "label=\"Start Time (optional)\"",
+    "para": "label=\"Hora de início (opcional)\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/gmb/gmb.provider.tsx",
+    "de": "label=\"End Time (optional)\"",
+    "para": "label=\"Hora de término (opcional)\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/gmb/gmb.provider.tsx",
+    "de": ">Offer Details<",
+    "para": ">Detalhes da oferta<"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/gmb/gmb.provider.tsx",
+    "de": "label=\"Coupon Code (optional)\"",
+    "para": "label=\"Código do cupom (opcional)\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/gmb/gmb.provider.tsx",
+    "de": "label=\"Redeem Online URL (optional)\"",
+    "para": "label=\"URL para resgate on-line (opcional)\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/gmb/gmb.provider.tsx",
+    "de": "label=\"Terms & Conditions (optional)\"",
+    "para": "label=\"Termos e condições (opcional)\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/gmb/gmb.provider.tsx",
+    "de": "placeholder=\"Valid until...\"",
+    "para": "placeholder=\"Válido até...\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/hashnode/hashnode.provider.tsx",
+    "de": "label=\"Title\"",
+    "para": "label=\"Título\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/hashnode/hashnode.provider.tsx",
+    "de": "label=\"Subtitle\"",
+    "para": "label=\"Subtítulo\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/hashnode/hashnode.provider.tsx",
+    "de": "label=\"Canonical Link\"",
+    "para": "label=\"Link canônico\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/hashnode/hashnode.provider.tsx",
+    "de": "label=\"Cover picture\"",
+    "para": "label=\"Imagem de capa\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/hashnode/hashnode.provider.tsx",
+    "de": "description=\"Add a cover picture\"",
+    "para": "description=\"Adicione uma imagem de capa\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/hashnode/hashnode.provider.tsx",
+    "de": "label=\"Tags\"",
+    "para": "label=\"Tags\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/hashnode/hashnode.publications.tsx",
+    "de": "label=\"Select publication\"",
+    "para": "label=\"Selecione a publicação\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/instagram/instagram.collaborators.tsx",
+    "de": "label: 'Post / Reel'",
+    "para": "label: 'Post / Reel'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/instagram/instagram.collaborators.tsx",
+    "de": "label: 'Story'",
+    "para": "label: 'Story'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/instagram/instagram.collaborators.tsx",
+    "de": "label: 'Manual'",
+    "para": "label: 'Manual'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/instagram/instagram.collaborators.tsx",
+    "de": "label: 'Auto (based on performance)'",
+    "para": "label: 'Automático (pelo desempenho)'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/instagram/instagram.collaborators.tsx",
+    "de": "label=\"Post Type\"",
+    "para": "label=\"Tipo de post\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/instagram/instagram.collaborators.tsx",
+    "de": "label=\"Collaborators (max 3) - accounts can't be private\"",
+    "para": "label=\"Colaboradores (máx. 3) - as contas não podem ser privadas\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/instagram/instagram.collaborators.tsx",
+    "de": "label=\"Graduation Strategy\"",
+    "para": "label=\"Estratégia de graduação\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/instagram/instagram.preview.tsx",
+    "de": ">8 Likes<",
+    "para": ">8 curtidas<"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/instagram/instagram.preview.tsx",
+    "de": ">Reply<",
+    "para": ">Responder<"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/lemmy/subreddit.tsx",
+    "de": "label=\"Community\"",
+    "para": "label=\"Comunidade\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/lemmy/subreddit.tsx",
+    "de": "label=\"Title\"",
+    "para": "label=\"Título\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/lemmy/subreddit.tsx",
+    "de": "placeholder=\"Community\"",
+    "para": "placeholder=\"Comunidade\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/lemmy/subreddit.tsx",
+    "de": "label=\"Search Community\"",
+    "para": "label=\"Buscar comunidade\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/linkedin/linkedin.preview.tsx",
+    "de": " 2,871 followers\n          <",
+    "para": " 2.871 seguidores\n          <"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/linkedin/linkedin.preview.tsx",
+    "de": ">4 Comments<",
+    "para": ">4 comentários<"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/linkedin/linkedin.preview.tsx",
+    "de": ">8 Reposts<",
+    "para": ">8 compartilhamentos<"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/linkedin/linkedin.preview.tsx",
+    "de": ">Like<",
+    "para": ">Curtir<"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/linkedin/linkedin.preview.tsx",
+    "de": ">Comments<",
+    "para": ">Comentários<"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/linkedin/linkedin.preview.tsx",
+    "de": ">Repost<",
+    "para": ">Compartilhar<"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/linkedin/linkedin.preview.tsx",
+    "de": ">Send<",
+    "para": ">Enviar<"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/linkedin/linkedin.preview.tsx",
+    "de": ">• 1st<",
+    "para": ">• 1º<"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/linkedin/linkedin.preview.tsx",
+    "de": " Founder\n                    <",
+    "para": " Fundador\n                    <"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/linkedin/linkedin.preview.tsx",
+    "de": ">Reply<",
+    "para": ">Responder<"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/linkedin/linkedin.preview.tsx",
+    "de": ">1 reply<",
+    "para": ">1 resposta<"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/listmonk/listmonk.provider.tsx",
+    "de": "label=\"Subject\"",
+    "para": "label=\"Assunto\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/listmonk/listmonk.provider.tsx",
+    "de": "label=\"Preview\"",
+    "para": "label=\"Prévia\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/listmonk/select.list.tsx",
+    "de": "label=\"Select List\"",
+    "para": "label=\"Selecione a lista\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/listmonk/select.templates.tsx",
+    "de": "label=\"Select Template\"",
+    "para": "label=\"Selecione o modelo\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/medium/medium.provider.tsx",
+    "de": "label=\"Title\"",
+    "para": "label=\"Título\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/medium/medium.provider.tsx",
+    "de": "label=\"Subtitle\"",
+    "para": "label=\"Subtítulo\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/medium/medium.provider.tsx",
+    "de": "label=\"Canonical Link\"",
+    "para": "label=\"Link canônico\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/medium/medium.provider.tsx",
+    "de": "label=\"Topics\"",
+    "para": "label=\"Tópicos\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/medium/medium.publications.tsx",
+    "de": "label=\"Select publication\"",
+    "para": "label=\"Selecione a publicação\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/mewe/mewe.group.select.tsx",
+    "de": "label=\"Select Group\"",
+    "para": "label=\"Selecione o grupo\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/mewe/mewe.provider.tsx",
+    "de": "label=\"Post To\"",
+    "para": "label=\"Publicar em\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/mewe/mewe.provider.tsx",
+    "de": ">My Timeline<",
+    "para": ">Minha linha do tempo<"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/mewe/mewe.provider.tsx",
+    "de": ">Group<",
+    "para": ">Grupo<"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/pinterest/pinterest.board.tsx",
+    "de": "label=\"Select board\"",
+    "para": "label=\"Selecione a pasta\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/pinterest/pinterest.preview.tsx",
+    "de": " Save\n        <",
+    "para": " Salvar\n        <"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/pinterest/pinterest.provider.tsx",
+    "de": "label={'Title'}",
+    "para": "label={'Título'}"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/pinterest/pinterest.provider.tsx",
+    "de": "label={'Link'}",
+    "para": "label={'Link'}"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/pinterest/pinterest.provider.tsx",
+    "de": "label=\"Select Pin Color\"",
+    "para": "label=\"Selecione a cor do pin\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/reddit/reddit.provider.tsx",
+    "de": ">Please add at least one Subreddit from the settings<",
+    "para": ">Adicione pelo menos um subreddit nas configurações<"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/reddit/subreddit.tsx",
+    "de": "? 'Post'",
+    "para": "? 'Post'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/reddit/subreddit.tsx",
+    "de": "label=\"Subreddit\"",
+    "para": "label=\"Subreddit\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/reddit/subreddit.tsx",
+    "de": "label=\"Title\"",
+    "para": "label=\"Título\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/reddit/subreddit.tsx",
+    "de": "label=\"Flair\"",
+    "para": "label=\"Flair\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/reddit/subreddit.tsx",
+    "de": "label=\"Search Subreddit\"",
+    "para": "label=\"Buscar subreddit\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/skool/skool.group.select.tsx",
+    "de": "label=\"Select Group\"",
+    "para": "label=\"Selecione o grupo\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/skool/skool.label.select.tsx",
+    "de": "label=\"Select Label\"",
+    "para": "label=\"Selecione o rótulo\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/skool/skool.provider.tsx",
+    "de": "label=\"Title\"",
+    "para": "label=\"Título\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/slack/slack.channel.select.tsx",
+    "de": "label=\"Select Channel\"",
+    "para": "label=\"Selecione o canal\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/tiktok/tiktok.provider.tsx",
+    "de": "label=\"Title\"",
+    "para": "label=\"Título\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/tiktok/tiktok.provider.tsx",
+    "de": ">After posting you fill find a notification inside your Inbox about your post (not content studio)<",
+    "para": ">Depois de publicar, você encontrará uma notificação sobre o post na sua caixa de entrada (não no Content Studio)<"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/tumblr/tumblr.provider.tsx",
+    "de": "label=\"Title\"",
+    "para": "label=\"Título\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/tumblr/tumblr.provider.tsx",
+    "de": "label=\"Link URL\"",
+    "para": "label=\"URL do link\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/tumblr/tumblr.provider.tsx",
+    "de": "label=\"Source URL\"",
+    "para": "label=\"URL de origem\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/tumblr/tumblr.provider.tsx",
+    "de": "label=\"Tags\"",
+    "para": "label=\"Tags\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/twitch/twitch.provider.tsx",
+    "de": "label: 'Chat Message'",
+    "para": "label: 'Mensagem no chat'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/twitch/twitch.provider.tsx",
+    "de": "label: 'Announcement'",
+    "para": "label: 'Anúncio'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/twitch/twitch.provider.tsx",
+    "de": "label: 'Primary (Default)'",
+    "para": "label: 'Principal (padrão)'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/twitch/twitch.provider.tsx",
+    "de": "label: 'Blue'",
+    "para": "label: 'Azul'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/twitch/twitch.provider.tsx",
+    "de": "label: 'Green'",
+    "para": "label: 'Verde'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/twitch/twitch.provider.tsx",
+    "de": "label: 'Orange'",
+    "para": "label: 'Laranja'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/twitch/twitch.provider.tsx",
+    "de": "label: 'Purple'",
+    "para": "label: 'Roxo'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/twitch/twitch.provider.tsx",
+    "de": "label=\"Message Type\"",
+    "para": "label=\"Tipo de mensagem\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/twitch/twitch.provider.tsx",
+    "de": "label=\"Announcement Color\"",
+    "para": "label=\"Cor do anúncio\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/warpcast/subreddit.tsx",
+    "de": "label=\"Channel\"",
+    "para": "label=\"Canal\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/warpcast/subreddit.tsx",
+    "de": "placeholder=\"Channel\"",
+    "para": "placeholder=\"Canal\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/warpcast/subreddit.tsx",
+    "de": "label=\"Search Channel\"",
+    "para": "label=\"Buscar canal\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/whop/whop.company.select.tsx",
+    "de": "label=\"Select Company\"",
+    "para": "label=\"Selecione a empresa\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/whop/whop.experience.select.tsx",
+    "de": "label=\"Select Forum\"",
+    "para": "label=\"Selecione o fórum\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/whop/whop.provider.tsx",
+    "de": "label=\"Title (optional)\"",
+    "para": "label=\"Título (opcional)\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/wordpress/wordpress.post.type.tsx",
+    "de": "label=\"Select type\"",
+    "para": "label=\"Selecione o tipo\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/wordpress/wordpress.provider.tsx",
+    "de": "label=\"Title\"",
+    "para": "label=\"Título\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/wordpress/wordpress.provider.tsx",
+    "de": "label=\"Status\"",
+    "para": "label=\"Situação\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/wordpress/wordpress.provider.tsx",
+    "de": ">Publish<",
+    "para": ">Publicar<"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/wordpress/wordpress.provider.tsx",
+    "de": ">Draft<",
+    "para": ">Rascunho<"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/wordpress/wordpress.provider.tsx",
+    "de": ">Private<",
+    "para": ">Privado<"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/wordpress/wordpress.provider.tsx",
+    "de": "label=\"Categories\"",
+    "para": "label=\"Categorias\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/wordpress/wordpress.provider.tsx",
+    "de": "label=\"WordPress Tags\"",
+    "para": "label=\"Tags do WordPress\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/wordpress/wordpress.provider.tsx",
+    "de": "label=\"Cover picture\"",
+    "para": "label=\"Imagem de capa\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/wordpress/wordpress.provider.tsx",
+    "de": "description=\"Add a cover picture\"",
+    "para": "description=\"Adicione uma imagem de capa\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/x/x.provider.tsx",
+    "de": "label: 'Everyone'",
+    "para": "label: 'Todos'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/x/x.provider.tsx",
+    "de": "label: 'Accounts you follow'",
+    "para": "label: 'Contas que você segue'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/x/x.provider.tsx",
+    "de": "label: 'Mentioned accounts'",
+    "para": "label: 'Contas mencionadas'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/x/x.provider.tsx",
+    "de": "label: 'Subscribers'",
+    "para": "label: 'Inscritos'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/x/x.provider.tsx",
+    "de": "label: 'Verified accounts'",
+    "para": "label: 'Contas verificadas'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/youtube/youtube.preview.tsx",
+    "de": ">16.7M subscribers<",
+    "para": ">16,7 mi inscritos<"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/youtube/youtube.preview.tsx",
+    "de": " Subscribe\n            <",
+    "para": " Inscrever-se\n            <"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/youtube/youtube.provider.tsx",
+    "de": "label: 'Public'",
+    "para": "label: 'Público'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/youtube/youtube.provider.tsx",
+    "de": "label: 'Private'",
+    "para": "label: 'Privado'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/youtube/youtube.provider.tsx",
+    "de": "label: 'Unlisted'",
+    "para": "label: 'Não listado'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/youtube/youtube.provider.tsx",
+    "de": "label: 'No'",
+    "para": "label: 'Não'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/youtube/youtube.provider.tsx",
+    "de": "label: 'Yes'",
+    "para": "label: 'Sim'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/youtube/youtube.provider.tsx",
+    "de": "label=\"Title\"",
+    "para": "label=\"Título\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/youtube/youtube.provider.tsx",
+    "de": "label=\"Privacy Status\"",
+    "para": "label=\"Privacidade\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/youtube/youtube.provider.tsx",
+    "de": "label=\"Made for kids\"",
+    "para": "label=\"Feito para crianças\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/providers/youtube/youtube.provider.tsx",
+    "de": "label=\"Tags\"",
+    "para": "label=\"Tags\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/select.current.tsx",
+    "de": "title: 'Remove Social Account'",
+    "para": "title: 'Remover conta'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/select.current.tsx",
+    "de": "description:\n          'Are you sure you want to remove this social from scheduling?'",
+    "para": "description:\n          'Tem certeza de que deseja tirar esta rede do agendamento?'"
+  },
+  {
+    "arq": "apps/frontend/src/components/new-launch/u.text.tsx",
+    "de": "data-tooltip-content=\"Underline\"",
+    "para": "data-tooltip-content=\"Sublinhado\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-layout/layout.component.tsx",
+    "de": "aria-label=\"Open menu\"",
+    "para": "aria-label=\"Abrir menu\""
+  },
+  {
+    "arq": "apps/frontend/src/components/new-layout/sentry.feedback.component.tsx",
+    "de": "aria-label=\"Feedback\"",
+    "para": "aria-label=\"Feedback\""
+  },
+  {
+    "arq": "apps/frontend/src/components/oauth/self.hosted.component.tsx",
+    "de": "label=\"Instance URL\"",
+    "para": "label=\"URL da instância\""
+  },
+  {
+    "arq": "apps/frontend/src/components/oauth/self.hosted.component.tsx",
+    "de": "label=\"Email\"",
+    "para": "label=\"E-mail\""
+  },
+  {
+    "arq": "apps/frontend/src/components/oauth/self.hosted.component.tsx",
+    "de": " Back\n        <",
+    "para": " Voltar\n        <"
+  },
+  {
+    "arq": "apps/frontend/src/components/onboarding/onboarding.modal.tsx",
+    "de": "title=\"Postiz Tutorial\"",
+    "para": "title=\"Tutorial do REP Social\""
+  },
+  {
+    "arq": "apps/frontend/src/components/platform-analytics/platform.analytics.tsx",
+    "de": "toaster.show(\n                      'Please reconnect the channel from the calendar',\n                      'warning'\n                    )",
+    "para": "toaster.show(\n                      'Reconecte o canal pelo calendário',\n                      'warning'\n                    )"
+  },
+  {
+    "arq": "apps/frontend/src/components/plugs/plug.tsx",
+    "de": "message: 'Invalid value'",
+    "para": "message: 'Valor inválido'"
+  },
+  {
+    "arq": "apps/frontend/src/components/plugs/plug.tsx",
+    "de": "toaster.show('Plug updated', 'success')",
+    "para": "toaster.show('Divulgação atualizada', 'success')"
+  },
+  {
+    "arq": "apps/frontend/src/components/plugs/plug.tsx",
+    "de": "? 'Set Plug'",
+    "para": "? 'Configurar divulgação'"
+  },
+  {
+    "arq": "apps/frontend/src/components/plugs/plug.tsx",
+    "de": ": 'Edit Plug'",
+    "para": ": 'Editar divulgação'"
+  },
+  {
+    "arq": "apps/frontend/src/components/plugs/plugs.tsx",
+    "de": "toaster.show(\n                      'Please refresh the integration from the calendar',\n                      'warning'\n                    )",
+    "para": "toaster.show(\n                      'Atualize a integração pelo calendário',\n                      'warning'\n                    )"
+  },
+  {
+    "arq": "apps/frontend/src/components/provider-preview/preview.provider.component.tsx",
+    "de": ">Provider &quot;{",
+    "para": ">Rede &quot;{"
+  },
+  {
+    "arq": "apps/frontend/src/components/provider-preview/preview.provider.component.tsx",
+    "de": "}&quot; not found<",
+    "para": "}&quot; não encontrada<"
+  },
+  {
+    "arq": "apps/frontend/src/components/provider-preview/preview.provider.component.tsx",
+    "de": " This provider has no configurable settings.\n      <",
+    "para": " Esta rede não tem configurações ajustáveis.\n      <"
+  },
+  {
+    "arq": "apps/frontend/src/components/public-api/public.component.tsx",
+    "de": "hint: 'Run this command in your terminal.'",
+    "para": "hint: 'Rode este comando no terminal.'"
+  },
+  {
+    "arq": "apps/frontend/src/components/public-api/public.component.tsx",
+    "de": "label: 'Install the CLI'",
+    "para": "label: 'Instale a CLI'"
+  },
+  {
+    "arq": "apps/frontend/src/components/sets/sets.tsx",
+    "de": "label=\"Set Name\"",
+    "para": "label=\"Nome do conjunto\""
+  },
+  {
+    "arq": "apps/frontend/src/components/sets/sets.tsx",
+    "de": "placeholder=\"Enter a name for this set\"",
+    "para": "placeholder=\"Digite um nome para este conjunto\""
+  },
+  {
+    "arq": "apps/frontend/src/components/sets/sets.tsx",
+    "de": "title: 'Save as Set'",
+    "para": "title: 'Salvar como conjunto'"
+  },
+  {
+    "arq": "apps/frontend/src/components/sets/sets.tsx",
+    "de": "toaster.show('Set saved successfully', 'success')",
+    "para": "toaster.show('Conjunto salvo com sucesso', 'success')"
+  },
+  {
+    "arq": "apps/frontend/src/components/sets/sets.tsx",
+    "de": "toaster.show('Failed to save set', 'warning')",
+    "para": "toaster.show('Não foi possível salvar o conjunto', 'warning')"
+  },
+  {
+    "arq": "apps/frontend/src/components/sets/sets.tsx",
+    "de": "toaster.show('Set deleted successfully', 'success')",
+    "para": "toaster.show('Conjunto excluído com sucesso', 'success')"
+  },
+  {
+    "arq": "apps/frontend/src/components/sets/sets.tsx",
+    "de": ">Sets ({",
+    "para": ">Conjuntos ({"
+  },
+  {
+    "arq": "apps/frontend/src/components/sets/sets.tsx",
+    "de": " Manage your content sets for easy reuse across posts.\n      <",
+    "para": " Gerencie seus conjuntos de conteúdo para reaproveitar nos posts.\n      <"
+  },
+  {
+    "arq": "apps/frontend/src/components/sets/sets.tsx",
+    "de": " Add a set\n            <",
+    "para": " Adicionar um conjunto\n            <"
+  },
+  {
+    "arq": "apps/frontend/src/components/settings/github.component.tsx",
+    "de": "deleteDialog(\n        'Are you sure you want to disconnect this repository?'\n      )",
+    "para": "deleteDialog(\n        'Tem certeza de que deseja desconectar este repositório?'\n      )"
+  },
+  {
+    "arq": "apps/frontend/src/components/settings/github.component.tsx",
+    "de": "toast.show('Repository not found', 'warning')",
+    "para": "toast.show('Repositório não encontrado', 'warning')"
+  },
+  {
+    "arq": "apps/frontend/src/components/settings/github.component.tsx",
+    "de": "placeholder=\"Full GitHub URL\"",
+    "para": "placeholder=\"URL completa do GitHub\""
+  },
+  {
+    "arq": "apps/frontend/src/components/settings/metric.component.tsx",
+    "de": "label: '24 hours'",
+    "para": "label: '24 horas'"
+  },
+  {
+    "arq": "apps/frontend/src/components/settings/metric.component.tsx",
+    "de": ">Date Metrics<",
+    "para": ">Formato de hora<"
+  },
+  {
+    "arq": "apps/frontend/src/components/settings/signatures.component.tsx",
+    "de": "toaster.show('Signature deleted successfully', 'success')",
+    "para": "toaster.show('Assinatura excluída com sucesso', 'success')"
+  },
+  {
+    "arq": "apps/frontend/src/components/settings/signatures.component.tsx",
+    "de": "? 'Yes'",
+    "para": "? 'Sim'"
+  },
+  {
+    "arq": "apps/frontend/src/components/settings/signatures.component.tsx",
+    "de": ": 'No'",
+    "para": ": 'Não'"
+  },
+  {
+    "arq": "apps/frontend/src/components/settings/signatures.component.tsx",
+    "de": "placeholder=\"Write your signature...\"",
+    "para": "placeholder=\"Escreva sua assinatura...\""
+  },
+  {
+    "arq": "apps/frontend/src/components/settings/signatures.component.tsx",
+    "de": "label=\"Auto add signature?\"",
+    "para": "label=\"Adicionar assinatura automaticamente?\""
+  },
+  {
+    "arq": "apps/frontend/src/components/settings/teams.component.tsx",
+    "de": "label=\"Role\"",
+    "para": "label=\"Função\""
+  },
+  {
+    "arq": "apps/frontend/src/components/signature.tsx",
+    "de": "title: 'Add Signature'",
+    "para": "title: 'Adicionar assinatura'"
+  },
+  {
+    "arq": "apps/frontend/src/components/signature.tsx",
+    "de": "data-tooltip-content=\"Add Signature\"",
+    "para": "data-tooltip-content=\"Adicionar assinatura\""
+  },
+  {
+    "arq": "apps/frontend/src/components/third-parties/slider.component.tsx",
+    "de": "aria-label=\"Previous slide\"",
+    "para": "aria-label=\"Slide anterior\""
+  },
+  {
+    "arq": "apps/frontend/src/components/third-parties/slider.component.tsx",
+    "de": "aria-label=\"Next slide\"",
+    "para": "aria-label=\"Próximo slide\""
+  },
+  {
+    "arq": "apps/frontend/src/components/third-parties/third-party.component.tsx",
+    "de": "deleteDialog('Are you sure you want to delete this integration?')",
+    "para": "deleteDialog('Tem certeza de que deseja excluir esta integração?')"
+  },
+  {
+    "arq": "apps/frontend/src/components/third-parties/third-party.component.tsx",
+    "de": "toaster.show('Integration deleted successfully', 'success')",
+    "para": "toaster.show('Integração excluída com sucesso', 'success')"
+  },
+  {
+    "arq": "apps/frontend/src/components/third-parties/third-party.component.tsx",
+    "de": ">No Integrations Yet<",
+    "para": ">Nenhuma integração ainda<"
+  },
+  {
+    "arq": "apps/frontend/src/components/third-parties/third-party.list.component.tsx",
+    "de": "toaster.show('Integration added successfully', 'success')",
+    "para": "toaster.show('Integração adicionada com sucesso', 'success')"
+  },
+  {
+    "arq": "apps/frontend/src/components/third-parties/third-party.list.component.tsx",
+    "de": "label=\"API Key\"",
+    "para": "label=\"Chave de API\""
+  },
+  {
+    "arq": "apps/frontend/src/components/third-parties/third-party.list.component.tsx",
+    "de": ">Add<",
+    "para": ">Adicionar<"
+  },
+  {
+    "arq": "apps/frontend/src/components/third-parties/third-party.media.tsx",
+    "de": ">Use<",
+    "para": ">Usar<"
+  },
+  {
+    "arq": "apps/frontend/src/components/third-parties/third-party.media.tsx",
+    "de": " Back\n            <",
+    "para": " Voltar\n            <"
+  },
+  {
+    "arq": "apps/frontend/src/components/webhooks/webhooks.tsx",
+    "de": "label=\"Name\"",
+    "para": "label=\"Nome\""
+  },
+  {
+    "arq": "apps/frontend/src/components/webhooks/webhooks.tsx",
+    "de": "label=\"Integrations\"",
+    "para": "label=\"Integrações\""
+  },
+  {
+    "arq": "apps/frontend/src/components/launches/continue.integration.tsx",
+    "de": "`Your ${providerDisplayName} channel has been successfully connected. You can close this window now.`",
+    "para": "`Seu canal do ${providerDisplayName} foi conectado com sucesso. Você já pode fechar esta janela.`"
+  },
+  {
+    "arq": "apps/frontend/src/components/launches/continue.integration.tsx",
+    "de": "`Select the ${providerDisplayName} page or account you want to connect.`",
+    "para": "`Selecione a página ou conta do ${providerDisplayName} que você quer conectar.`"
+  },
+  {
+    "arq": "apps/frontend/src/components/launches/import-debug-post.modal.tsx",
+    "de": "`No ${parsed._debug.providerIdentifier} integrations found. Add one first.`",
+    "para": "`Nenhum canal de ${parsed._debug.providerIdentifier} encontrado. Adicione um antes.`"
+  },
+  {
+    "arq": "apps/frontend/src/components/approved-apps/approved-apps.component.tsx",
+    "de": "`Are you sure you want to revoke access for ${app.oauthApp?.name}?`",
+    "para": "`Tem certeza de que deseja revogar o acesso de ${app.oauthApp?.name}?`"
+  },
+  {
+    "arq": "apps/frontend/src/components/layout/logout.component.tsx",
+    "de": "${isGeneral ? ' Postiz' : ' Gitroom'}",
+    "para": "${' REP Social'}"
+  },
+  {
+    "arq": "apps/frontend/src/components/layout/logout.component.tsx",
+    "de": "{isGeneral ? ' Postiz' : ' Gitroom'}",
+    "para": "{' REP Social'}"
+  },
+  {
+    "arq": "apps/frontend/src/components/layout/top.menu.tsx",
+    "de": "name: 'Agent',",
+    "para": "name: 'Agente',"
+  }
+]

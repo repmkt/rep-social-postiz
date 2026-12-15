@@ -15,7 +15,7 @@ export const DropFiles: FC<{
   const { getRootProps, isDragActive } = useDropzone({
     onDrop: (files) => {
       if (props.disabled) {
-        toaster.show('Upload current in progress, please wait and then try again.', 'warning');
+        toaster.show('Há um envio em andamento. Aguarde e tente de novo.', 'warning');
         return ;
       }
       props.onDrop(files);

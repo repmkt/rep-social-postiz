@@ -12,7 +12,7 @@ export const Bullets: FC<{
   return (
     <div
       data-tooltip-id="tooltip"
-      data-tooltip-content="Bullets"
+      data-tooltip-content="Marcadores"
       onClick={bullet}
       className="select-none cursor-pointer rounded-[6px] mobile:rounded-[8px] w-[30px] h-[30px] mobile:w-[40px] mobile:h-[40px] bg-newColColor mobile:bg-newSettings flex justify-center items-center"
     >
